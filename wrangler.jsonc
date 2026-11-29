@@ -1,0 +1,14 @@
+// Cloudflare deploy settings for ALL CITY.
+// The Worker "allcity" serves the game/ folder as a static site.
+// Cloudflare runs `npx wrangler deploy` on every push to main.
+// The name must stay "allcity" or the build will not find the Worker.
+{
+  "name": "allcity",
+  "compatibility_date": "2026-11-27",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./game"
+  }
+}

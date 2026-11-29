@@ -2,3 +2,5 @@ tools/shots/
 __pycache__/
 *.pyc
 .DS_Store
+.wrangler/
+node_modules/

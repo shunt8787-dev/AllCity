@@ -7,6 +7,7 @@ Single file HTML5 canvas game. A Melbourne graffiti RPG for phones. It belongs t
 - `docs/HANDOVER.md` is the state of the build. Read it before you change anything.
 - `docs/RENDER_BRIEF_2.md`, `docs/COMENG_SHOT_MAP.md` and `docs/PROMPTS.md` are the art requests Steve runs in an image tool.
 - `tools/` has the test harness.
+- `wrangler.jsonc` tells Cloudflare to serve `game/`. Leave the name as `allcity`.
 
 ## Rules that do not bend
 1. Run the game and look at screenshots before you ship. `python3 tools/smoke.py` is the minimum. Never ship blind.
@@ -14,7 +15,7 @@ Single file HTML5 canvas game. A Melbourne graffiti RPG for phones. It belongs t
 3. Every ship bumps the visible stamp in `game/index.html` (`build sadeno-N`). Steve reads it to know what is live.
 4. Art has to be sharp. One image per render. Anything cut from a grid or contact sheet is rejected.
 5. Saved games store array indexes (fonts, tiers, unlocks). Add to the end. Never reorder or filter those lists.
-6. Deploy is a push to `main` once Cloudflare Pages is connected to this repo and serving `game/`. Until then it is one zip of the contents of `game/` with `index.html` at the root.
+6. Deploy is a push to `main`. Cloudflare builds the Worker `allcity` from this repo and serves `game/` at https://allcity.shunt-309.workers.dev. Every push to `main` goes live within a minute, so push only when Steve says ship.
 
 ## Working on index.html
 Do not read the file whole. Search for the function, then patch exact strings and report anything that did not match. New art goes on a new sheet. Do not re-encode an existing sheet.

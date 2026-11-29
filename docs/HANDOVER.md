@@ -1,11 +1,17 @@
 # ALL CITY — handover at build sadeno-36
 
-Supersedes the sadeno-5 handover for everything listed here. Non negotiables from that document still stand: Playwright screenshots before shipping, never invent roster facts, every ship bumps the stamp, sharpness gate 4.5, one zip with index.html at the root.
+Supersedes the sadeno-5 handover for everything listed here. Non negotiables from that document still stand: Playwright screenshots before shipping, never invent roster facts, every ship bumps the stamp, sharpness gate 4.5. The deploy rule changed on 29 Nov: it is a push to `main`, not a zip (see below).
 
-**Paths.** This was written when the game lived in a temporary workspace. In this repo the game is `game/`, these documents are `docs/` and the harness is `tools/h.py`. Source art and the sheet packers are not in the repo.
+**Paths.** Most of this was written when the game lived in a temporary workspace. The game is now the GitHub repo `shunt8787-dev/AllCity`: the game is `game/`, these documents are `docs/` and the harness is `tools/h.py`. Source art and the sheet packers are not in the repo.
 
-## Current artifact
-`allcity_sadeno36.zip` (~44 MB). Deploy to Cloudflare Pages (allcity-3s8.pages.dev), hard refresh, read the stamp.
+## Where it lives and how it ships (from 29 Nov)
+- **Live:** https://allcity.shunt-309.workers.dev
+- **Source:** GitHub `shunt8787-dev/AllCity`, branch `main`.
+- **Deploy is a push to `main`.** Cloudflare is connected to the repo as a Worker named `allcity` (not a Pages project). It runs `npx wrangler deploy`, which reads `wrangler.jsonc` and serves `game/` as a static site. A push is live in under a minute. Hard refresh and read the stamp.
+- Every push to `main` goes live, docs included. Push only when Steve says ship.
+- The old zip upload site (allcity-3s8.pages.dev) stopped at sadeno-36 or earlier. It does not update. Steve can delete it.
+- **Saved games belong to the address.** A save made on the old address does not show on the new one. There is no way to carry a save across yet.
+- The sandbox Claude works in cannot open the live address, so Steve is the check on what is live.
 
 ## What changed since sadeno-5 (in order of how much it matters)
 
@@ -57,7 +63,7 @@ Supersedes the sadeno-5 handover for everything listed here. Non negotiables fro
 - The picker (`fontRow`) shows one chip per family in the pool with no extra wiring.
 - `PICK_ONLY` keeps a family out of MIXED (currently `throw11`). `FAM_TRACK` overrides letter spacing per family.
 - Outline fonts need their faces filled white before they go in. The baker used for sadeno-31 does this by nesting depth, with a per letter list for letters that are solid in an otherwise outlined font (RaseBasic digits).
-- `FONT_LICENCES.md` in the zip lists every slot, author and licence. The four Graffiti Fonts faces are free for personal non commercial use only.
+- `game/FONT_LICENCES.md` lists every slot, author and licence. The four Graffiti Fonts faces are free for personal non commercial use only.
 
 ## Gotchas added this stretch
 - A plate locked level is wider than the old fixed `W`. The ground plat is stretched to `lvl.W+400` just before the exit is placed. Anything else that assumes `W` must use `lvl.W`.
@@ -65,7 +71,7 @@ Supersedes the sadeno-5 handover for everything listed here. Non negotiables fro
 - `GEAR.push` must run before `ALL_ITEMS` is built or new items resolve to fists.
 - `drawGearOn` once threw on every frame because a variable was dropped; the loop's try/catch hid it. Watch the console for "frame skipped".
 - The exit sits on a 30px kerb. You have to hop onto it. That is original behaviour.
-- The test workspace does not persist. Rebuild from the latest zip in outputs.
+- The test workspace does not persist. Clone the repo.
 - Word art is trimmed to its ink and stretched to fill the spot (`paintGraff`), so a tall narrow alphabet still fills the box.
 
 ## Waiting on Steve
