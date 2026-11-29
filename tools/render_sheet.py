@@ -41,7 +41,7 @@ RULES = ("How this chat works:\n"
          "- One picture per message. Never a grid, a contact sheet or a board.\n"
          "- " + TOOL + "\n"
          "- Do not ask me questions. Do not offer variations.\n\n"
-         "Reply with only the word READY.")
+         "Do not make any picture for this message. No title card, no preview, no sample. Reply in words with only the word READY.")
 
 ZIP = ("Make one zip file of every picture you made in this chat and give me the download link.\n\n"
        "Rules:\n"
@@ -807,16 +807,18 @@ def master(groups):
                 name, slots = shot_slots(s['id'], s['text'])
                 assert fill(T, s['id'], name, slots) == s['text'], 'master does not rebuild %s' % s['id']
     L = []; add = L.append
-    add("# ALL CITY RENDER MASTER, ISSUE 2"); add("")
+    add("# ALL CITY RENDER MASTER, ISSUE 3"); add("")
     add("## STEVE: HOW TO USE THIS"); add("")
     add("1. Open a new ChatGPT chat. Upload this file. If the table says to attach a picture, upload that too.")
     add("2. Type `BATCH 1` and wait for READY.")
     add("3. Type `NEXT` for each picture.")
     add("4. Type `ZIP` when the batch is finished. Send the zip to Claude.")
     add("")
-    add("One chat per batch. Upload this file again in each new chat. If a picture is wrong, type `REDO` and say what is wrong. Do batch 1 first and send it to Claude before you do any more.")
+    add("One chat per batch. Upload this file again in each new chat. If a picture is wrong, type `REDO` and say what is wrong. The test batch passed, so run the rest in order and send each zip as it finishes.")
     add("")
-    add("New in issue 2: every street backdrop now has a laneway (batches 9, 10, 23 and 24). Batch 29 is dumpsters and rubbish to hide behind. Batch 30 is the first character. Batches 1 to 8 and 11 to 22 have not changed.")
+    add("Issue 3 changes one thing: ChatGPT is told never to draw a picture for the `BATCH` command. That is what cost `cb6` in batch 1. No shot has changed since issue 2.")
+    add("")
+    add("To redo one shot: new chat, upload this file and the batch's picture, type `BATCH 1` (or whichever batch it is in), then type the shot name, for example `cb6`.")
     add("")
     add("| batch | what | pictures | attach |"); add("|---|---|---|---|")
     for g in groups:
@@ -829,7 +831,7 @@ def master(groups):
     add("## PART 1. CHATGPT: READ ALL OF THIS BEFORE YOU ANSWER"); add("")
     add("You are making art for ALL CITY, a 2D game set in Melbourne at night. Steve is on a phone and types short commands. You do the rest from this file."); add("")
     add("### Commands"); add("")
-    add("- `BATCH n`. Read the templates that batch names in PART 2 and read the batch in PART 3. Reply with only: `READY. Batch n, N pictures. Type NEXT.` "
+    add("- `BATCH n`. This command never makes a picture. No title card, no preview, no sample. Read the templates that batch names in PART 2 and read the batch in PART 3. Reply in words with only: `READY. Batch n, N pictures. Type NEXT.` "
         "If the batch says a reference picture is needed and none is attached, reply with only: `Attach the picture named in the batch and type BATCH n again.`")
     add("- `NEXT`. Make the next picture in the batch that you have not made yet. One picture. Reply with only the done line the message ends with. After the last picture in the batch add: `Batch finished. Type ZIP.`")
     add("- A shot name, for example `bg7`. Make that shot.")

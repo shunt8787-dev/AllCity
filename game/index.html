@@ -926,7 +926,7 @@ input[type=text]:focus{outline:none;border-color:var(--cyan);}
       <button class="btn alt" id="btnCont">Continue</button>
       <button class="btn ghost" id="btnHow">How To Play</button>
     </div>
-    <div style="margin-top:22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.5">crews and writers are fiction. this is a game. · build sadeno-36</div>
+    <div style="margin-top:22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.5">crews and writers are fiction. this is a game. · build sadeno-37</div>
   </section>
 
   <section id="create" class="screen">
@@ -6281,6 +6281,23 @@ function playerLayer(){
     }
   } finally { L._solid=false; }
 }
+/* rendered props, one file each under screens/props. a missing or loading file falls back to the drawn prop. */
+const PROP_IMG={};
+function propImg(name){
+  let e=PROP_IMG[name];
+  if(e===undefined){
+    e=new Image(); e.decoding="async"; e.onerror=()=>{ PROP_IMG[name]=null; };
+    e.src=SCREEN_DIR+"props/"+name+".webp"; PROP_IMG[name]=e;
+  }
+  return (e && e.complete && e.naturalWidth>0) ? e : null;
+}
+/* a 240 litre wheelie bin is about 0.6 of a person */
+function binRenderD(img,x,ground,flip){
+  const bh=STAND_H*SPRITE_SCALE*0.62, bw=bh*img.naturalWidth/img.naturalHeight;
+  ctx.save(); ctx.translate(x+bw/2,ground+1); if(flip) ctx.scale(-1,1);
+  ctx.drawImage(img,-bw/2,-bh,bw,bh); ctx.restore();
+  return bw;
+}
 function binD(x,ground,lid){
   const w=22,h=42,y=ground-h-3;
   ctx.fillStyle="#0c0f0d"; ctx.fillRect(x+2,ground-6,5,6); ctx.fillRect(x+w-7,ground-6,5,6);
@@ -6301,6 +6318,12 @@ function coverD(h){
   ctx.beginPath(); ctx.ellipse(x+w/2,g+1,w*0.56,4.5,0,0,7); ctx.fill(); ctx.globalAlpha=1;
   if(h.kind==="bins"){
     const lids=["#b3262b","#d8b21a","#6fae2e"], n=w>60?3:2, o=r%3;
+    const bin=propImg("bin_green");
+    if(bin){
+      /* the red and yellow lid renders have not landed, so every bin is the green one for now */
+      const bh=STAND_H*SPRITE_SCALE*0.62, bw=bh*bin.naturalWidth/bin.naturalHeight, m=Math.max(2,Math.round(w/(bw+1))), step=(w-bw)/Math.max(1,m-1);
+      for(let i=0;i<m;i++) binRenderD(bin, x+i*step, g-(i%2?0:1), (i+o)%2===1);
+    } else
     for(let i=0;i<n;i++) binD(x+1+i*23.5, g-(i===1?0:1), lids[(i+o)%3]);
   } else if(h.kind==="skip"){
     const y=g-50;
@@ -8966,6 +8989,18 @@ function plateSheet2Img(){
   }
   return (PLATE_SHEET2 && PLATE_SHEET2.complete && PLATE_SHEET2.naturalWidth>0) ? PLATE_SHEET2 : null;
 }
+/* render sheet backdrops (29 Nov on) live on a third sheet. same rule: never re-encode a sheet that is out. */
+const PLATE_OFFSETS3={"cl2":[0,0],"cl4":[1350,0],"cl8":[2700,0],"sb5":[0,760],"up5":[1350,760],"wm4":[2700,760]};
+let PLATE_SHEET3;
+function plateSheet3Img(){
+  if(PLATE_SHEET3===undefined){
+    const e=new Image(); e.decoding="async";
+    e.onerror=()=>{ PLATE_SHEET3=null; };
+    e.src=SCREEN_DIR+"plates_sheet3.webp";
+    PLATE_SHEET3=e;
+  }
+  return (PLATE_SHEET3 && PLATE_SHEET3.complete && PLATE_SHEET3.naturalWidth>0) ? PLATE_SHEET3 : null;
+}
 let PLATE_SHEET;
 function plateSheetImg(){
   if(PLATE_SHEET===undefined){
@@ -8982,10 +9017,10 @@ function plateFor(){
   if(PLATE_IDS.indexOf(id)<0) return null;
   const cached=PLATE_CACHE[id];
   if(cached!==undefined) return cached;
-  const off2=PLATE_OFFSETS2[id];
-  const sheet=off2?plateSheet2Img():plateSheetImg();
+  const off3=PLATE_OFFSETS3[id], off2=PLATE_OFFSETS2[id];
+  const sheet=off3?plateSheet3Img():off2?plateSheet2Img():plateSheetImg();
   if(!sheet) return null;                       /* sheet still loading, try again next frame */
-  const off=off2||PLATE_OFFSETS[id];
+  const off=off3||off2||PLATE_OFFSETS[id];
   if(!off){ PLATE_CACHE[id]=null; return null; }
   const c=document.createElement("canvas"); c.width=1350; c.height=760;
   const x=c.getContext("2d"); if(!x){ PLATE_CACHE[id]=null; return null; }
@@ -8997,7 +9032,7 @@ function plateFor(){
 /* warm the next few so walking the map doesn't flash the fallback */
 function warmPlates(ids){
   /* every plate is a sheet cell. cropping it caches it, no network. */
-  if((ids||[]).length){ plateSheetImg(); if(ids.some(i=>PLATE_OFFSETS2[plateKeyFor(i)])) plateSheet2Img(); }
+  if((ids||[]).length){ plateSheetImg(); if(ids.some(i=>PLATE_OFFSETS2[plateKeyFor(i)])) plateSheet2Img(); if(ids.some(i=>PLATE_OFFSETS3[plateKeyFor(i)])) plateSheet3Img(); }
 }
 /* per-plate world anchoring: where the walkable ground sits in the
    image and how tall a person is there. measured off the render, so the
@@ -9010,6 +9045,13 @@ function warmPlates(ids){
    not parallax, so a wall stays where you painted it. */
 const PLATE_W=1350, PLATE_H=760;
 const PLATE_META={
+  /* render sheet batches 1 and 3, measured 29 Nov. nooks are the doorways, pier gaps and pipes you can step into */
+  cl2:{ground:0.765, ph:0.185, walls:[[0.285,0.575,0.30,0.705]], nooks:[[0.152,0.200,0.44,0.71],[0.583,0.652,0.415,0.71]]},
+  cl4:{ground:0.78, ph:0.17, walls:[[0.19,0.90,0.43,0.722]], nooks:[[0.108,0.174,0.50,0.73]]},
+  cl8:{ground:0.83, ph:0.155, walls:[[0.245,0.745,0.44,0.775]], nooks:[[0.12,0.22,0.635,0.80],[0.80,0.90,0.46,0.79]]},
+  sb5:{ground:0.825, ph:0.15, walls:[[0.28,0.79,0.455,0.765]], nooks:[[0.09,0.20,0.455,0.78],[0.825,0.915,0.645,0.785]]},
+  up5:{ground:0.83, ph:0.17, walls:[[0.235,0.815,0.43,0.77]], nooks:[[0.095,0.17,0.45,0.78],[0.835,0.945,0.525,0.775]]},
+  wm4:{ground:0.83, ph:0.165, walls:[[0.28,0.755,0.455,0.775]], nooks:[[0.10,0.215,0.555,0.79],[0.785,0.90,0.63,0.795]]},
   /* batch 01 re-renders, measured 29 Nov */
   bg0:{ground:0.815, ph:0.15, walls:[[0,0.165,0.53,0.785],[0.378,0.648,0.545,0.785],[0.675,1,0.53,0.785]]},
   bg1:{ground:0.815, ph:0.15, walls:[[0,0.15,0.47,0.785],[0.172,0.508,0.56,0.785],[0.532,0.838,0.485,0.785],[0.858,0.984,0.575,0.785]]},
@@ -9077,8 +9119,8 @@ const PLATE_META={
 /* two ids that share one image, and plates that cannot work side on
    (a laneway shot down its length, a train where a street should be).
    the stand ins hold the level together until those get re-rendered. */
-const PLATE_ALIAS={"al2":"gw2","nl2":"bg2","sd2":"fk2","cg2":"pk2","wb2":"sb2","mn2":"hb2","wm2":"rc2","cb6":"pk6","cl2":"cl9","cl4":"up6","bg7":"al5","ly5":"gw5","cb5":"pk5","fk5":"sd5","sb5":"cg5","up5":"mn6","hb5":"cg5","wm4":"pk5","cl8":"mn6"};
-const PLATE_STANDIN=["bg7","cb5","cb6","cl2","cl4","cl8","fk5","hb5","ly5","sb5","up5","wm4"];
+const PLATE_ALIAS={"al2":"gw2","nl2":"bg2","sd2":"fk2","cg2":"pk2","wb2":"sb2","mn2":"hb2","wm2":"rc2","cb6":"pk6","bg7":"al5","ly5":"gw5","cb5":"pk5","fk5":"sd5","hb5":"cg5"};
+const PLATE_STANDIN=["bg7","cb5","cb6","fk5","hb5","ly5"];
 function plateKeyFor(id){ return PLATE_ALIAS[id]||id; }
 /* plate geometry without needing the image decoded yet.
    crop trims a strip of the neighbouring cell some plates carry at an

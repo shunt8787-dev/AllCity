@@ -1,4 +1,4 @@
-# ALL CITY RENDER MASTER, ISSUE 2
+# ALL CITY RENDER MASTER, ISSUE 3
 
 ## STEVE: HOW TO USE THIS
 
@@ -7,9 +7,11 @@
 3. Type `NEXT` for each picture.
 4. Type `ZIP` when the batch is finished. Send the zip to Claude.
 
-One chat per batch. Upload this file again in each new chat. If a picture is wrong, type `REDO` and say what is wrong. Do batch 1 first and send it to Claude before you do any more.
+One chat per batch. Upload this file again in each new chat. If a picture is wrong, type `REDO` and say what is wrong. The test batch passed, so run the rest in order and send each zip as it finishes.
 
-New in issue 2: every street backdrop now has a laneway (batches 9, 10, 23 and 24). Batch 29 is dumpsters and rubbish to hide behind. Batch 30 is the first character. Batches 1 to 8 and 11 to 22 have not changed.
+Issue 3 changes one thing: ChatGPT is told never to draw a picture for the `BATCH` command. That is what cost `cb6` in batch 1. No shot has changed since issue 2.
+
+To redo one shot: new chat, upload this file and the batch's picture, type `BATCH 1` (or whichever batch it is in), then type the shot name, for example `cb6`.
 
 | batch | what | pictures | attach |
 |---|---|---|---|
@@ -52,7 +54,7 @@ You are making art for ALL CITY, a 2D game set in Melbourne at night. Steve is o
 
 ### Commands
 
-- `BATCH n`. Read the templates that batch names in PART 2 and read the batch in PART 3. Reply with only: `READY. Batch n, N pictures. Type NEXT.` If the batch says a reference picture is needed and none is attached, reply with only: `Attach the picture named in the batch and type BATCH n again.`
+- `BATCH n`. This command never makes a picture. No title card, no preview, no sample. Read the templates that batch names in PART 2 and read the batch in PART 3. Reply in words with only: `READY. Batch n, N pictures. Type NEXT.` If the batch says a reference picture is needed and none is attached, reply with only: `Attach the picture named in the batch and type BATCH n again.`
 - `NEXT`. Make the next picture in the batch that you have not made yet. One picture. Reply with only the done line the message ends with. After the last picture in the batch add: `Batch finished. Type ZIP.`
 - A shot name, for example `bg7`. Make that shot.
 - `REDO` and what is wrong. Make the last shot again and fix only that fault. An edit starts again from the same picture it started from before.

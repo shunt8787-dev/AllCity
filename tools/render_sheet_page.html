@@ -129,8 +129,8 @@ button { font-family: var(--ui); font-size: 1rem; cursor: pointer; }
       <li>Copy each shot, paste and send. One at a time, top to bottom.</li>
       <li>Copy ZIP, paste and send. Send me the zip it gives you.</li>
     </ol>
-    <p class="test">Run batch 1 first and send it to me before you do any more. It is the test.</p>
-    <p class="small">The five reference pictures are in our chat. Save them to your phone once. Do not rename or sort what comes back. I sort it. Ticks are saved on this phone only.</p>
+    <p class="test">The test batch passed. Run the rest in page order and send me each zip as it finishes.</p>
+    <p class="small">The five reference pictures are in our chat. Save them to your phone once. Do not rename or sort what comes back. I sort it. A locked tick is a shot I have checked and put in the game. Your own ticks are saved on this phone only.</p>
   </section>
 
   <section class="box warn">
@@ -177,7 +177,7 @@ button { font-family: var(--ui); font-size: 1rem; cursor: pointer; }
     E: { name: 'REF E empty carriage', file: 'refs/E.jpg' }
   };
   /* Shots Claude has already received and accepted. Baked in on republish. */
-  var LANDED = [];
+  var LANDED = ['cl2', 'cl4', 'cl8', 'sb5', 'up5', 'wm4', 'prop_bin_green'];
 
   var store = { done: [], last: null };
   try {
