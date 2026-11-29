@@ -4,6 +4,8 @@ The run sheet for every render the game is waiting on. It replaces the lists in 
 
 **The page Steve uses:** https://claude.ai/artifact/7vJWimVTDZTGivHER9MaKJ
 
+**The file Steve uploads to ChatGPT:** `docs/ALLCITY_RENDER_MASTER.md`. One file with the same 138 shots. He types `BATCH 1`, then `NEXT` for each picture, then `ZIP`. It writes each template once and each shot gives only what changes. The build proves that every shot filled by the file's own rules equals the full message on the page. The page is the fallback when a chat will not follow the file: its messages are complete and need no file.
+
 ## Why it is built this way
 ChatGPT ignored rules that lived in a long file. It returned boards cut into panels, moved the camera between frames, drew tags on the walls and renamed everything `fullres_01`.
 So nothing depends on it reading a file or remembering a rule:

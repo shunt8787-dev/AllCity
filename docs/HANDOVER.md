@@ -46,7 +46,7 @@ Supersedes the sadeno-5 handover for everything listed here. Non negotiables fro
     - If the sheets fail to load the ride is skipped and the level starts.
 
 ## Render sheet (29 Nov, this is what Steve runs now)
-`docs/RENDER_SHEET.md` and the page at https://claude.ai/artifact/7vJWimVTDZTGivHER9MaKJ. 138 shots in 28 batches, one complete ChatGPT message per shot with a Copy button. It replaces the lists in render brief 2 and the requests in the Comeng shot map. Built by `tools/render_sheet.py` from the rows in `RENDER_BRIEF_2.md`, so change a row there and rebuild.
+Steve asked for one document, so the thing he runs is `docs/ALLCITY_RENDER_MASTER.md`: he uploads it to ChatGPT and types `BATCH 1`, `NEXT` and `ZIP`. 138 shots in 28 batches. The page at https://claude.ai/artifact/7vJWimVTDZTGivHER9MaKJ holds the same shots as complete messages with Copy buttons and is the fallback. `docs/RENDER_SHEET.md` explains both. It replaces the lists in render brief 2 and the requests in the Comeng shot map. Built by `tools/render_sheet.py` from the rows in `RENDER_BRIEF_2.md`, so change a row there and rebuild.
 - It exists because ChatGPT kept ignoring rules in a long file. `ALLCITY_COMENG_FULL_RES_REAL_RENDERS_BATCH_A` (29 Nov, 13 files) was one contact sheet, two frames with tags already on the walls and ten more aisle views from ten new camera spots, all named `fullres_NN`. None was a missing frame and nothing from it went into the game.
 - The ten heat frames are now edits of `21_heat_00_empty` (REF E), so the camera cannot move. When they land, line each one up with REF E and paste only the people onto it.
 - Props come back on flat magenta and get cut out here.

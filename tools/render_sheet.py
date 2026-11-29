@@ -27,6 +27,8 @@ SIZE_SQ = "SIZE: square, the largest size and the highest quality you can make. 
 NOQ = ("Give the image tool this whole message, section by section. Do not shorten it, summarise it or leave a section out. "
        "Do not ask me questions and do not offer variations. If something is unclear, make your best version.")
 
+META = {}
+
 def done(sid):
     return "After the picture, reply with only this line: SHOT %s done" % sid
 
@@ -109,15 +111,30 @@ def cap(s):
     s = s.strip()
     return s[:1].upper() + s[1:]
 
-def backdrop(row, n):
+SIGN_YES = 'One green freeway direction sign reading "%s" in white letters.'
+SIGN_NO = 'No road signs.'
+TEXT_YES = 'The only readable text in the picture is the sign "%s".'
+TEXT_NO = 'No readable text anywhere.'
+
+def plain_roof(scene):
+    s = scene.strip().rstrip('.').lower()
+    return s.startswith('a flat roof deck with one large blank') or s == 'flat roof, one blank wall'
+
+def backdrop(row, n, slots=False):
     t = TYPES[row['type']]
     a, b = PAIRS[n % len(PAIRS)]
     sign = row.get('sign')
-    scene = row['scene'].strip().rstrip('.')
-    here = '' if scene.lower().startswith('a flat roof deck with one large blank') or scene.lower() == 'flat roof, one blank wall' else ' Here: %s.' % scene
-    if row['type'] == 'freeway':
-        here += (' One green freeway direction sign reading "%s" in white letters.' % sign) if sign else ' No road signs.'
-    text_rule = ('The only readable text in the picture is the sign "%s".' % sign) if sign else 'No readable text anywhere.'
+    if slots:
+        here = ' Here: [SCENE].' + (' [SIGN LINE]' if row['type'] == 'freeway' else '')
+        text_rule, hl, hr, sky = '[TEXT RULE]', '[HIDE LEFT]', '[HIDE RIGHT]', '[SKYLINE]'
+    else:
+        scene = row['scene'].strip().rstrip('.')
+        here = '' if plain_roof(scene) else ' Here: %s.' % scene
+        if row['type'] == 'freeway':
+            here += ' ' + ((SIGN_YES % sign) if sign else SIGN_NO)
+        text_rule = (TEXT_YES % sign) if sign else TEXT_NO
+        hl, hr, sky = t['cover'][a], t['cover'][b], cap(row['skyline']).rstrip('.')
+        META[row['id']] = dict(kind='backdrop', type=row['type'], row=row, a=a, b=b)
     return card(
         row['id'],
         "WHAT: a backdrop for a 2D side scrolling game. The place is %s, Melbourne, Australia. Full night, straight after heavy rain." % row['place'],
@@ -132,11 +149,11 @@ def backdrop(row, n):
         "SCENE: %s%s" % (t['gen'], here),
         "SKYLINE: %s. This sits behind the top of the %s, in the top third, lit the way it is at night. It never overlaps the %s. "
         "Behind the top of the %s there are three layers of depth: near roofs, trees and wires, then dark shapes in the middle distance, then the landmark against the lit cloud."
-        % (cap(row['skyline']).rstrip('.'), t['wall'], t['wall'], t['wall']),
+        % (sky, t['wall'], t['wall'], t['wall']),
         "BLANK WALL: at least 45 percent of the width is blank paintable surface at ground level: %s. Clean and lit from above. "
         "No signs, windows, pipes, bins, lights or plants in front of it. The game paints its own graffiti there." % t['surf'],
         "HIDING PLACES: exactly two, at ground level, reached by walking along the %s. In the left half: %s. In the right half: %s. "
-        "Neither is within 8 percent of the left or right edge. Neither sits in the middle of a blank wall." % (t['ground'], t['cover'][a], t['cover'][b]),
+        "Neither is within 8 percent of the left or right edge. Neither sits in the middle of a blank wall." % (t['ground'], hl, hr),
         "SCALE: a standard door is 15 percent of the picture height. Everything keeps that scale.",
         "EDGES: the far left and far right 5 percent are plain continuing wall and sky with nothing cut in half, because the game repeats this picture side by side.",
         LOOK_NIGHT, MELB,
@@ -151,6 +168,7 @@ START_PLAIN = "I am making art for a 2D game set in Melbourne at night. This cha
 
 # ---------------------------------------------------------------- props
 def prop(sid, obj):
+    META[sid] = dict(kind='prop', obj=obj)
     return card(
         sid,
         "WHAT: one object for a 2D game. It gets cut out of the picture later. The only thing in the picture is: %s." % obj.rstrip('.'),
@@ -173,6 +191,7 @@ PROP_BATCHES = [
 
 # ---------------------------------------------------------------- carriages
 def carriage(sid, fleet, detail):
+    META[sid] = dict(kind='carriage', fleet=fleet, detail=detail)
     return card(
         sid,
         "WHAT: one Melbourne %s train carriage for a 2D game. %s. If you can look up photos of the real train, match it." % (fleet, cap(detail).rstrip('.')),
@@ -192,6 +211,7 @@ START_CARRIAGE = ("I am making art for a 2D game set in Melbourne at night. This
 
 # ---------------------------------------------------------------- story stills
 def still(sid, scene):
+    META[sid] = dict(kind='still', scene=scene)
     return card(
         sid,
         "WHAT: a story still for a game set in Melbourne at night.",
@@ -220,6 +240,7 @@ CLEAR = ("KEEP CLEAR: nobody and nothing new in the left third of the picture. T
 NEVER_IN = "NEVER: no text, captions, meters or interface. No graffiti, tags or stickers. No extra people."
 
 def heat(sid, head, change, keep=KEEP):
+    META[sid] = dict(kind='edit', frm='EMPTY' if head is FROM_EMPTY else 'LAST', change=change, doors=keep is KEEP_DOORS)
     return card(sid, head, "CHANGE ONLY THIS: " + change, keep, CLEAR, NEVER_IN,
                 "SIZE: the same 16:9 size as the picture you started from. " + TOOL)
 
@@ -271,6 +292,7 @@ START_INSIDE = ("The photo attached to this message is the train carriage that e
                 "blue patterned seats, a dark speckled floor and fluorescent tubes.\n\n" + RULES)
 
 def closeup(sid, surface, must, cam='Eye level.'):
+    META[sid] = dict(kind='close', surface=surface, must=must, cam=cam)
     return card(
         sid,
         "WHAT: a first person view inside %s. I am standing at arm's length from %s, about to write on it with a marker." % (CAR, surface),
@@ -304,6 +326,7 @@ LOOK_LEAN = ("LOOK: a real photograph at night after rain. Sodium orange lights 
 NEVER_OUT = "NEVER: no people in view except my own arm. No graffiti or tags anywhere. No text, signs with readable words, captions, meters or interface."
 
 def lean(sid, *blocks):
+    META[sid] = dict(kind='lean', blocks=list(blocks))
     return card(sid, *(list(blocks) + [OUTSIDE, LOOK_LEAN, NEVER_OUT, SIZE_WIDE]))
 
 LEAN_A = [
@@ -331,6 +354,7 @@ LEAN_A = [
 ]
 
 def danger(sid, change):
+    META[sid] = dict(kind='danger', change=change)
     return card(sid, FROM_LAST,
                 "CHANGE ONLY THIS: the same view a moment later. The train has moved forward, so " + change,
                 "KEEP EXACTLY AS IT IS: the camera position, the framing, the picture size, the side of the train and the track. Only the stanchion and the cabinets get closer.",
@@ -585,7 +609,10 @@ def markdown(groups, recs, link):
     if link:
         L += ["**The page Steve uses:** %s" % link, ""]
     n = sum(1 for r in recs if r['k'] == 'shot')
-    L += ["## Why it is built this way",
+    L += ["**The file Steve uploads to ChatGPT:** `docs/ALLCITY_RENDER_MASTER.md`. One file with the same 138 shots. He types `BATCH 1`, then `NEXT` for each picture, then `ZIP`. "
+          "It writes each template once and each shot gives only what changes. The build proves that every shot filled by the file's own rules equals the full message on the page. "
+          "The page is the fallback when a chat will not follow the file: its messages are complete and need no file.", "",
+          "## Why it is built this way",
           "ChatGPT ignored rules that lived in a long file. It returned boards cut into panels, moved the camera between frames, drew tags on the walls and renamed everything `fullres_01`.",
           "So nothing depends on it reading a file or remembering a rule:", "",
           "- **One message per shot and every message is complete.** It carries its own camera, layout, look and never list.",
@@ -623,6 +650,212 @@ def markdown(groups, recs, link):
     L += ["## Rebuilding", "`python3 tools/render_sheet.py OUT_DIR` writes `sheet.json` and this file. The page is `tools/render_sheet_page.html` and reads `sheet.json` from beside it.", ""]
     return "\n".join(L)
 
+# ---------------------------------------------------------------- the one file master
+# The same shots as the page, packed into one file ChatGPT can read whole:
+# each template is written once and each shot gives only what changes.
+BD_NAME = {'street': 'STREET', 'rooftop': 'ROOFTOP', 'lineside': 'LINESIDE', 'freeway': 'FREEWAY'}
+REF_FILE = {'A': 'ALLCITY_REF_A_street', 'B': 'ALLCITY_REF_B_rooftop', 'C': 'ALLCITY_REF_C_lineside',
+            'D': 'ALLCITY_REF_D_carriage', 'E': 'ALLCITY_REF_E_empty_carriage'}
+
+def templates():
+    T = {}
+    for t in TYPES:
+        T[BD_NAME[t]] = backdrop(dict(id='[SHOT]', place='[PLACE]', type=t, scene='', skyline='', sign=None), 0, slots=True)
+    T['PROP'] = prop('[SHOT]', '[OBJECT]')
+    T['TRAIN EDIT'] = heat('[SHOT]', '[START FROM]', '[CHANGE]')
+    T['CLOSE UP'] = closeup('[SHOT]', '[SURFACE]', '[MUST]', '[CAMERA]')
+    T['LEAN OUT'] = lean('[SHOT]', '[SHOT LINES]')
+    T['STANCHION EDIT'] = danger('[SHOT]', '[CHANGE]')
+    T['CARRIAGE'] = carriage('[SHOT]', '[FLEET]', '[DETAIL]')
+    T['STORY STILL'] = still('[SHOT]', '[SCENE]')
+    return T
+
+def shot_slots(sid, full_text):
+    """(template name, ordered slot values) for one shot. Template None means the message is written out whole."""
+    m = META.get(sid)
+    if not m:
+        return None, [('FULL MESSAGE', full_text)]
+    k = m['kind']
+    if k == 'backdrop':
+        r = m['row']; scene = r['scene'].strip().rstrip('.')
+        return BD_NAME[m['type']], [('PLACE', r['place']), ('SCENE', 'none' if plain_roof(scene) else scene),
+                                    ('SKYLINE', cap(r['skyline']).rstrip('.')), ('SIGN', r.get('sign') or 'none'),
+                                    ('HIDE LEFT', 'ABC'[m['a']]), ('HIDE RIGHT', 'ABC'[m['b']])]
+    if k == 'prop':
+        return 'PROP', [('OBJECT', m['obj'].rstrip('.'))]
+    if k == 'edit':
+        return 'TRAIN EDIT', [('START FROM', m['frm']), ('CHANGE', m['change'])] + ([('KEEP', 'DOORS')] if m['doors'] else [])
+    if k == 'close':
+        return 'CLOSE UP', [('SURFACE', m['surface']), ('CAMERA', m['cam']), ('MUST', m['must'])]
+    if k == 'lean':
+        return 'LEAN OUT', [('SHOT LINES', '\n\n'.join(m['blocks']))]
+    if k == 'danger':
+        return 'STANCHION EDIT', [('CHANGE', m['change'])]
+    if k == 'carriage':
+        return 'CARRIAGE', [('FLEET', m['fleet']), ('DETAIL', cap(m['detail']).rstrip('.'))]
+    if k == 'still':
+        return 'STORY STILL', [('SCENE', m['scene'].strip())]
+    raise ValueError(k)
+
+def fill(T, sid, name, slots):
+    """Fill a template exactly the way the master file tells ChatGPT to. Used to prove the master loses nothing."""
+    v = dict(slots)
+    if name is None:
+        return v['FULL MESSAGE']
+    msg = T[name].replace('[SHOT]', sid)
+    if name in BD_NAME.values():
+        t = TYPES[[k for k, n in BD_NAME.items() if n == name][0]]
+        msg = msg.replace('[PLACE]', v['PLACE']).replace('[SKYLINE]', v['SKYLINE'])
+        msg = msg.replace(' Here: [SCENE].', '') if v['SCENE'] == 'none' else msg.replace('[SCENE]', v['SCENE'])
+        sign = None if v['SIGN'] == 'none' else v['SIGN']
+        msg = msg.replace('[SIGN LINE]', (SIGN_YES % sign) if sign else SIGN_NO)
+        msg = msg.replace('[TEXT RULE]', (TEXT_YES % sign) if sign else TEXT_NO)
+        return msg.replace('[HIDE LEFT]', t['cover']['ABC'.index(v['HIDE LEFT'])]).replace('[HIDE RIGHT]', t['cover']['ABC'.index(v['HIDE RIGHT'])])
+    if name == 'PROP':
+        msg = msg.replace('[OBJECT]', v['OBJECT'])
+        return msg.replace('No readable text.', 'No readable text except the word POLICE on the side.') if sid == 'prop_divvy_van' else msg
+    if name == 'TRAIN EDIT':
+        msg = msg.replace('[START FROM]', FROM_EMPTY if v['START FROM'] == 'EMPTY' else FROM_LAST).replace('[CHANGE]', v['CHANGE'])
+        return msg.replace(KEEP, KEEP_DOORS) if v.get('KEEP') == 'DOORS' else msg
+    if name == 'CLOSE UP':
+        return msg.replace('[SURFACE]', v['SURFACE']).replace('[CAMERA]', v['CAMERA']).replace('[MUST]', v['MUST'])
+    if name == 'LEAN OUT':
+        return msg.replace('[SHOT LINES]', v['SHOT LINES'])
+    if name == 'STANCHION EDIT':
+        return msg.replace('[CHANGE]', v['CHANGE'])
+    if name == 'CARRIAGE':
+        return msg.replace('[FLEET]', v['FLEET']).replace('[DETAIL]', v['DETAIL'])
+    if name == 'STORY STILL':
+        return msg.replace('[SCENE]', v['SCENE'])
+    raise ValueError(name)
+
+NEEDED = "needed"
+HELPS = "helps"
+
+def master(groups):
+    T = templates()
+    # prove it: every shot, filled by the master's own rules, equals the message on the page
+    for g in groups:
+        for b in g['batches']:
+            for s in b['shots']:
+                name, slots = shot_slots(s['id'], s['text'])
+                assert fill(T, s['id'], name, slots) == s['text'], 'master does not rebuild %s' % s['id']
+    L = []; add = L.append
+    add("# ALL CITY RENDER MASTER"); add("")
+    add("## STEVE: HOW TO USE THIS"); add("")
+    add("1. Open a new ChatGPT chat. Upload this file. If the table says to attach a picture, upload that too.")
+    add("2. Type `BATCH 1` and wait for READY.")
+    add("3. Type `NEXT` for each picture.")
+    add("4. Type `ZIP` when the batch is finished. Send the zip to Claude.")
+    add("")
+    add("One chat per batch. Upload this file again in each new chat. If a picture is wrong, type `REDO` and say what is wrong. Do batch 1 first and send it to Claude before you do any more.")
+    add("")
+    add("| batch | what | pictures | attach |"); add("|---|---|---|---|")
+    for g in groups:
+        for b in g['batches']:
+            need = any((META.get(s['id']) or {}).get('frm') == 'EMPTY' or 'THE EMPTY CARRIAGE: the first photo' in s['text'] for s in b['shots'])
+            att = "nothing" if not b['ref'] else "`%s` (%s)" % (REF_FILE[b['ref']], NEEDED if need else HELPS)
+            b['_need'] = need
+            add("| %d | %s | %d | %s |" % (b['n'], b['title'], len(b['shots']), att))
+    add(""); add("---"); add("")
+    add("## PART 1. CHATGPT: READ ALL OF THIS BEFORE YOU ANSWER"); add("")
+    add("You are making art for ALL CITY, a 2D game set in Melbourne at night. Steve is on a phone and types short commands. You do the rest from this file."); add("")
+    add("### Commands"); add("")
+    add("- `BATCH n`. Read the templates that batch names in PART 2 and read the batch in PART 3. Reply with only: `READY. Batch n, N pictures. Type NEXT.` "
+        "If the batch says a reference picture is needed and none is attached, reply with only: `Attach the picture named in the batch and type BATCH n again.`")
+    add("- `NEXT`. Make the next picture in the batch that you have not made yet. One picture. Reply with only the done line the message ends with. After the last picture in the batch add: `Batch finished. Type ZIP.`")
+    add("- A shot name, for example `bg7`. Make that shot.")
+    add("- `REDO` and what is wrong. Make the last shot again and fix only that fault. An edit starts again from the same picture it started from before.")
+    add("- `ZIP`. Follow PART 5.")
+    add(""); add("### Rules that never bend"); add("")
+    add("1. One picture per command. Never a grid, a contact sheet, a board, panels or several options in one picture.")
+    add("2. " + TOOL)
+    add("3. Build the message the way this file says and give the image tool the whole message. Never shorten it, summarise it or leave a section out.")
+    add("4. Never ask Steve a question. Never offer variations. If something is unclear, make your best version.")
+    add("5. In an edit the camera never moves and the carriage never changes.")
+    add("6. Full night in every picture. Never daylight and never dusk.")
+    add("7. Keep each reply to the one line the command asks for.")
+    add(""); add("### Reference pictures"); add("")
+    add("Steve may attach one picture with this file.")
+    add("- `ALLCITY_REF_A_street`, `ALLCITY_REF_B_rooftop` or `ALLCITY_REF_C_lineside`: a finished backdrop from the game. Use it for five things only: the dead flat front on camera, "
+        "where the ground line sits, the sharpness, the night lighting and the finish. Never copy its buildings or its skyline. Every shot is a different place.")
+    add("- `ALLCITY_REF_D_carriage`: a finished train carriage from the game. Use it for the camera, the framing, the rail height, the lighting and the finish only. Every shot is a different train.")
+    add("- `ALLCITY_REF_E_empty_carriage`: the inside of an empty train carriage. This file calls it THE EMPTY CARRIAGE. It is the picture the train edits start from and the carriage every inside shot happens in. "
+        "Match its materials and colours exactly.")
+    add(""); add("### How to build the message for a shot"); add("")
+    add("1. Find the shot in its batch in PART 3. It names a template.")
+    add("2. Copy that template from PART 2, all of it.")
+    add("3. Replace every [SLOT] with what the shot gives for it. The notes under each template say how.")
+    add("4. A shot marked FULL MESSAGE has no template. Its message is written out whole in the batch. Use it exactly as it is.")
+    add("5. Give the finished message to the image tool.")
+    add(""); add("---"); add(""); add("## PART 2. TEMPLATES"); add("")
+    add("Notes for the four backdrop templates:")
+    add("- [SHOT] is the shot name. [PLACE] and [SKYLINE] come from the shot.")
+    add("- [SCENE] comes from the shot. If the shot says `SCENE: none`, delete the words `Here: [SCENE].`")
+    add("- [SIGN LINE], in the FREEWAY template only. If the shot has a sign, write: `%s` If its sign is none, write: `%s`" % (SIGN_YES % 'the sign text', SIGN_NO))
+    add("- [TEXT RULE]. If the shot has a sign, write: `%s` If its sign is none, write: `%s`" % (TEXT_YES % 'the sign text', TEXT_NO))
+    add("- [HIDE LEFT] and [HIDE RIGHT]. The shot gives a letter for each. The letters are listed under each template.")
+    add("")
+    def block(name, notes):
+        add("### TEMPLATE %s" % name); add(""); add("```text"); add(T[name]); add("```"); add("")
+        for n in notes: add("- " + n)
+        add("")
+    for t in ('street', 'rooftop', 'lineside', 'freeway'):
+        c = TYPES[t]['cover']
+        block(BD_NAME[t], ["Hiding place A: %s" % c[0], "Hiding place B: %s" % c[1], "Hiding place C: %s" % c[2]])
+    block('PROP', ["[OBJECT] comes from the shot.", "For `prop_divvy_van` only, end the NEVER section with: `No readable text except the word POLICE on the side.`"])
+    block('TRAIN EDIT', ["[START FROM]. If the shot says EMPTY, write: `%s`" % FROM_EMPTY, "If the shot says LAST, write: `%s`" % FROM_LAST,
+                         "[CHANGE] comes from the shot.", "If the shot says `KEEP: DOORS`, replace the whole KEEP EXACTLY AS IT IS section with: `%s`" % KEEP_DOORS])
+    block('CLOSE UP', ["[SURFACE], [CAMERA] and [MUST] come from the shot."])
+    block('LEAN OUT', ["[SHOT LINES] are the WHAT, FRAME and other sections the shot gives. Put each one in as its own section."])
+    block('STANCHION EDIT', ["[CHANGE] comes from the shot."])
+    block('CARRIAGE', ["[FLEET] and [DETAIL] come from the shot."])
+    block('STORY STILL', ["[SCENE] comes from the shot."])
+    add("---"); add(""); add("## PART 3. THE BATCHES"); add("")
+    for g in groups:
+        for b in g['batches']:
+            add("### BATCH %d. %s. %d pictures." % (b['n'], b['title'], len(b['shots']))); add("")
+            if b['ref']:
+                add("Reference picture: `%s`. %s" % (REF_FILE[b['ref']], "It is needed. Do not start without it." if b['_need'] else "It helps. Carry on without it if it is not attached."))
+            else:
+                add("Reference picture: none.")
+            if b.get('note'): add(b['note'])
+            add("")
+            for i, s in enumerate(b['shots']):
+                name, slots = shot_slots(s['id'], s['text'])
+                if name is None:
+                    add("**%d. %s** (FULL MESSAGE)" % (i + 1, s['id'])); add(""); add("```text"); add(s['text']); add("```"); add("")
+                    continue
+                add("**%d. %s** (template %s)" % (i + 1, s['id'], name)); add("")
+                for k, v in slots:
+                    if '\n' in v:
+                        add("- %s:" % k); add(""); add("```text"); add(v); add("```")
+                    else:
+                        add("- %s: %s" % (k, v))
+                add("")
+    add("---"); add(""); add("## PART 4. CHECK EVERY PICTURE BEFORE YOU SHOW IT"); add("")
+    add("If any line fails, make the picture again before you reply."); add("")
+    add("Every picture: one picture and not a grid. Full night. No text that the shot did not ask for. No watermark, caption or border. Sharp.")
+    add("")
+    add("Backdrops: flat and front on with no vanishing point. No people, animals or vehicles. No graffiti, tags or posters. At least 45 percent blank wall at ground level. "
+        "Two hiding places, one in each half. The landmark is on the skyline and overlaps no wall. Nothing is cut in half at the left or right edge. It looks like that part of Melbourne.")
+    add("")
+    add("Props: one object and nothing else. Flat pure magenta behind it with no ground, shadow or checkerboard. Dead flat from the side. Nothing cut off.")
+    add("")
+    add("Train edits: the camera has not moved. The carriage has not changed. The left third of the picture is untouched. No tags on any wall. The people match the earlier pictures in this chat.")
+    add("")
+    add("Close ups: the middle and left of the surface are blank. The hand and marker sit in the bottom right. No tags anywhere.")
+    add("")
+    add("Carriages: dead flat side elevation. One carriage with both ends in frame. Clean. A clear dark gap under it.")
+    add(""); add("---"); add(""); add("## PART 5. ZIP"); add("")
+    add("When Steve types `ZIP`, make one zip file of every picture you made in this chat and give him the download link."); add("")
+    for line in ZIP.split('\n'):
+        if line.startswith('-'): add(line)
+    add("")
+    out = "\n".join(L)
+    assert '—' not in out and '–' not in out
+    return out
+
 if __name__ == '__main__':
     out = sys.argv[1]
     link = sys.argv[2] if len(sys.argv) > 2 else ''
@@ -634,6 +867,8 @@ if __name__ == '__main__':
         f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in recs) + '\n]\n')
     with open(os.path.join(out, 'RENDER_SHEET.md'), 'w', encoding='utf-8') as f:
         f.write(markdown(groups, recs, link))
+    with open(os.path.join(out, 'ALLCITY_RENDER_MASTER.md'), 'w', encoding='utf-8') as f:
+        f.write(master(groups))
     print('shots %d (brief %d + comeng 33)  batches %d  records %d' % (n, nbrief, nb, len(recs)))
     for g in groups:
         print(' ', g['title'], [(b['n'], len(b['shots']), b['ref']) for b in g['batches']])
