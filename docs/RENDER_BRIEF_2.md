@@ -260,6 +260,9 @@ Rules for every prop, on top of Part 1:
 | `prop_water_tank` | a round steel rooftop water tank on a low stand |
 | `prop_jersey_barrier` | one section of concrete road barrier, scuffed |
 | `prop_drums` | three steel 200 litre drums and two orange road cones |
+| `prop_dumpster` | one large steel commercial dumpster bin on castor wheels, dark blue, both black plastic lids closed, shoulder height, dented and rain streaked |
+| `prop_dumpster_open` | one large steel commercial dumpster bin on castor wheels, dark green, one lid thrown open, flattened cardboard and black rubbish bags heaped above the rim |
+| `prop_rubbish_pile` | a waist high pile of black rubbish bags, flattened cardboard boxes and one broken timber pallet |
 
 ---
 

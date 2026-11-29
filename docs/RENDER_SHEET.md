@@ -22,7 +22,7 @@ So nothing depends on it reading a file or remembering a rule:
 3. Send each shot, one per message.
 4. Send ZIP. Send the zip to Claude.
 
-## Batches in run order (138 shots)
+## Batches in run order (147 shots)
 
 | batch | what | reference | shots |
 |---|---|---|---|
@@ -54,6 +54,8 @@ So nothing depends on it reading a file or remembering a rule:
 | 26 | Lineside walls, upgrade (1 of 2) | REF C lineside | `al2`, `cb2`, `fk2`, `pk2`, `sd2` |
 | 27 | Lineside walls, upgrade (2 of 2) | REF C lineside | `cg2`, `sb2`, `mn2`, `wb2`, `wm2` |
 | 28 | Freeway walls, upgrade | REF C lineside | `al5`, `gw5` |
+| 29 | Dumpsters and rubbish | none | `prop_dumpster`, `prop_dumpster_open`, `prop_rubbish_pile` |
+| 30 | Police officer, one chat, in this order | none | `cop_idle`, `cop_walk_1`, `cop_walk_2`, `cop_walk_3`, `cop_walk_4`, `cop_alert` |
 
 The 38 graff pieces are not in the sheet. Each needs one of Steve's photos and they keep their own prompt in `PROMPTS.md`, section 4.
 
@@ -79,7 +81,7 @@ SHOT bg7. Make exactly ONE picture: a single image that fills the whole frame. N
 
 WHAT: a backdrop for a 2D side scrolling game. The place is EastLink at Boronia Rd, Wantirna, Melbourne, Australia. Full night, straight after heavy rain.
 
-CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the wall. Every horizontal line is perfectly level. No vanishing point. No road, lane or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
+CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the wall. Every horizontal line is perfectly level. No vanishing point. No road, street or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
 
 LAYOUT, top to bottom:
 1. Top third: storm cloud and the skyline.

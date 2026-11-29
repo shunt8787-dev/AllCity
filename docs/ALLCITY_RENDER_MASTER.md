@@ -1,4 +1,4 @@
-# ALL CITY RENDER MASTER
+# ALL CITY RENDER MASTER, ISSUE 2
 
 ## STEVE: HOW TO USE THIS
 
@@ -8,6 +8,8 @@
 4. Type `ZIP` when the batch is finished. Send the zip to Claude.
 
 One chat per batch. Upload this file again in each new chat. If a picture is wrong, type `REDO` and say what is wrong. Do batch 1 first and send it to Claude before you do any more.
+
+New in issue 2: every street backdrop now has a laneway (batches 9, 10, 23 and 24). Batch 29 is dumpsters and rubbish to hide behind. Batch 30 is the first character. Batches 1 to 8 and 11 to 22 have not changed.
 
 | batch | what | pictures | attach |
 |---|---|---|---|
@@ -39,6 +41,8 @@ One chat per batch. Upload this file again in each new chat. If a picture is wro
 | 26 | Lineside walls, upgrade (1 of 2) | 5 | `ALLCITY_REF_C_lineside` (helps) |
 | 27 | Lineside walls, upgrade (2 of 2) | 5 | `ALLCITY_REF_C_lineside` (helps) |
 | 28 | Freeway walls, upgrade | 2 | `ALLCITY_REF_C_lineside` (helps) |
+| 29 | Dumpsters and rubbish | 3 | nothing |
+| 30 | Police officer, one chat, in this order | 6 | nothing |
 
 ---
 
@@ -97,7 +101,7 @@ SHOT [SHOT]. Make exactly ONE picture: a single image that fills the whole frame
 
 WHAT: a backdrop for a 2D side scrolling game. The place is [PLACE], Melbourne, Australia. Full night, straight after heavy rain.
 
-CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the buildings. Every horizontal line is perfectly level. No vanishing point. No road, lane or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
+CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the buildings. Every horizontal line is perfectly level. No vanishing point. No road, street or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
 
 LAYOUT, top to bottom:
 1. Top third: storm cloud and the skyline.
@@ -131,7 +135,7 @@ After the picture, reply with only this line: SHOT [SHOT] done
 ```
 
 - Hiding place A: a recessed shop doorway set back into the wall, at least one door wide and nearly black inside
-- Hiding place B: the dark mouth of a service lane between two buildings, two doors wide and the full height of the wall, nearly black inside
+- Hiding place B: the mouth of a laneway between two buildings, two doors wide and the full height of the wall. It is a black opening and nothing inside it can be seen
 - Hiding place C: a loading dock recess with its roller shutter half up, nearly black inside
 
 ### TEMPLATE ROOFTOP
@@ -141,7 +145,7 @@ SHOT [SHOT]. Make exactly ONE picture: a single image that fills the whole frame
 
 WHAT: a backdrop for a 2D side scrolling game. The place is [PLACE], Melbourne, Australia. Full night, straight after heavy rain.
 
-CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the wall. Every horizontal line is perfectly level. No vanishing point. No road, lane or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
+CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the wall. Every horizontal line is perfectly level. No vanishing point. No road, street or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
 
 LAYOUT, top to bottom:
 1. Top third: storm cloud and the skyline.
@@ -185,7 +189,7 @@ SHOT [SHOT]. Make exactly ONE picture: a single image that fills the whole frame
 
 WHAT: a backdrop for a 2D side scrolling game. The place is [PLACE], Melbourne, Australia. Full night, straight after heavy rain.
 
-CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the wall. Every horizontal line is perfectly level. No vanishing point. No road, lane or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
+CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the wall. Every horizontal line is perfectly level. No vanishing point. No road, street or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
 
 LAYOUT, top to bottom:
 1. Top third: storm cloud and the skyline.
@@ -229,7 +233,7 @@ SHOT [SHOT]. Make exactly ONE picture: a single image that fills the whole frame
 
 WHAT: a backdrop for a 2D side scrolling game. The place is [PLACE], Melbourne, Australia. Full night, straight after heavy rain.
 
-CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the wall. Every horizontal line is perfectly level. No vanishing point. No road, lane or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
+CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the wall. Every horizontal line is perfectly level. No vanishing point. No road, street or track running away from the camera. No three quarter angle. If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings.
 
 LAYOUT, top to bottom:
 1. Top third: storm cloud and the skyline.
@@ -447,6 +451,28 @@ After the picture, reply with only this line: SHOT [SHOT] done
 ```
 
 - [SCENE] comes from the shot.
+
+### TEMPLATE CHARACTER POSE
+
+```text
+SHOT [SHOT]. Make exactly ONE picture: a single image that fills the whole frame. Not a grid, not a contact sheet, not a board, not panels, not several options, not a before and after. No border.
+
+EDIT, do not redraw. Start from the picture you made for SHOT [BASE]. If you made it more than once, start from the last one.
+
+CHANGE ONLY THE POSE: [CHANGE]
+
+KEEP EXACTLY AS IT IS: the same man, the same face and build, the same uniform, vest, cap and torch. The same camera. He is the same size in the frame. The soles of his boots stay on the same level line. The same flat magenta background. The same light.
+
+NEVER: no second person, no scenery, no ground, no shadow under him. No readable text except the word POLICE on the vest.
+
+SIZE: the same square size as the picture you started from. Use the image tool directly. Never use code to crop, resize, upscale, sharpen or join pictures.
+
+Give the image tool this whole message, section by section. Do not shorten it, summarise it or leave a section out. Do not ask me questions and do not offer variations. If something is unclear, make your best version.
+
+After the picture, reply with only this line: SHOT [SHOT] done
+```
+
+- [BASE] and [CHANGE] come from the shot.
 
 ---
 
@@ -763,8 +789,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: two storey Victorian shopfronts with verandahs, tram wires overhead
 - SKYLINE: A church spire and the brick railway bridge that crosses the street
 - SIGN: none
-- HIDE LEFT: A
-- HIDE RIGHT: B
+- HIDE LEFT: B
+- HIDE RIGHT: A
 
 **2. sd3** (template STREET)
 
@@ -772,8 +798,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: a foreshore kiosk strip and a long blank seawall
 - SKYLINE: The Brighton bathing boxes and, across the dark bay, the city skyline
 - SIGN: none
-- HIDE LEFT: B
-- HIDE RIGHT: C
+- HIDE LEFT: C
+- HIDE RIGHT: B
 
 **3. cg1** (template STREET)
 
@@ -781,8 +807,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: a shopping strip beside the station, shutters down
 - SKYLINE: The light towers of Windy Hill football ground
 - SIGN: none
-- HIDE LEFT: C
-- HIDE RIGHT: A
+- HIDE LEFT: A
+- HIDE RIGHT: B
 
 **4. cg3** (template STREET)
 
@@ -791,7 +817,7 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SKYLINE: A passenger jet on final approach with its landing lights on
 - SIGN: none
 - HIDE LEFT: B
-- HIDE RIGHT: A
+- HIDE RIGHT: C
 
 **5. sb1** (template STREET)
 
@@ -799,8 +825,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: plain shopfronts with roller shutters
 - SKYLINE: The concrete silos of the old Albion flour mill
 - SIGN: none
-- HIDE LEFT: C
-- HIDE RIGHT: B
+- HIDE LEFT: B
+- HIDE RIGHT: A
 
 **6. wm3** (template STREET)
 
@@ -808,8 +834,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: 1800s bluestone and brick shopfronts with iron verandahs
 - SKYLINE: Ship masts at Gem Pier and the city skyline across the water
 - SIGN: none
-- HIDE LEFT: A
-- HIDE RIGHT: C
+- HIDE LEFT: C
+- HIDE RIGHT: B
 
 ### BATCH 10. Streets, night redo (2 of 2). 6 pictures.
 
@@ -839,7 +865,7 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: two storey Victorian shopfronts, tram wires overhead
 - SKYLINE: The tall chimneys of the Hoffman brickworks
 - SIGN: none
-- HIDE LEFT: C
+- HIDE LEFT: B
 - HIDE RIGHT: A
 
 **4. wb1** (template STREET)
@@ -848,8 +874,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: old shops beside the station, shutters down
 - SKYLINE: The neon fin of the Sun Theatre, with industrial stacks behind
 - SIGN: none
-- HIDE LEFT: B
-- HIDE RIGHT: A
+- HIDE LEFT: C
+- HIDE RIGHT: B
 
 **5. mn1** (template STREET)
 
@@ -857,7 +883,7 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: Victorian shopfronts on a hill, tram wires overhead
 - SKYLINE: The city skyline away down the hill
 - SIGN: none
-- HIDE LEFT: C
+- HIDE LEFT: A
 - HIDE RIGHT: B
 
 **6. nl1** (template STREET)
@@ -866,7 +892,7 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: brick warehouses with roller doors
 - SKYLINE: Grain silos and the city skyline close behind
 - SIGN: none
-- HIDE LEFT: A
+- HIDE LEFT: B
 - HIDE RIGHT: C
 
 ### BATCH 11. Rooftops, night redo (1 of 2). 6 pictures.
@@ -1384,8 +1410,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: Victorian and art deco shopfronts, tram wires
 - SKYLINE: The tower of the art deco Rivoli cinema
 - SIGN: none
-- HIDE LEFT: A
-- HIDE RIGHT: B
+- HIDE LEFT: B
+- HIDE RIGHT: A
 
 **2. al3** (template STREET)
 
@@ -1393,8 +1419,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: 1950s strip shops
 - SKYLINE: One tall Norfolk Island pine and suburban roofs
 - SIGN: none
-- HIDE LEFT: B
-- HIDE RIGHT: C
+- HIDE LEFT: C
+- HIDE RIGHT: B
 
 **3. bg2** (template STREET)
 
@@ -1402,8 +1428,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: shops at the foot of the hills
 - SKYLINE: The Dandenong Ranges close, with red tower lights
 - SIGN: none
-- HIDE LEFT: C
-- HIDE RIGHT: A
+- HIDE LEFT: A
+- HIDE RIGHT: B
 
 **4. gw1** (template STREET)
 
@@ -1412,7 +1438,7 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SKYLINE: Freeway lights through the trees
 - SIGN: none
 - HIDE LEFT: B
-- HIDE RIGHT: A
+- HIDE RIGHT: C
 
 **5. gw2** (template STREET)
 
@@ -1420,8 +1446,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: village shops
 - SKYLINE: Suburban roofs and the Dandenong Ranges far off
 - SIGN: none
-- HIDE LEFT: C
-- HIDE RIGHT: B
+- HIDE LEFT: B
+- HIDE RIGHT: A
 
 ### BATCH 24. Streets, upgrade (2 of 2). 5 pictures.
 
@@ -1433,8 +1459,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: shops facing the highway
 - SKYLINE: The clock tower of the Kingston City Hall
 - SIGN: none
-- HIDE LEFT: A
-- HIDE RIGHT: C
+- HIDE LEFT: C
+- HIDE RIGHT: B
 
 **2. pk1** (template STREET)
 
@@ -1460,7 +1486,7 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: showground pavilion walls and gates
 - SKYLINE: The Flemington Racecourse light towers and a dark ferris wheel
 - SIGN: none
-- HIDE LEFT: C
+- HIDE LEFT: B
 - HIDE RIGHT: A
 
 **5. nl2** (template STREET)
@@ -1469,8 +1495,8 @@ Reference picture: `ALLCITY_REF_A_street`. It helps. Carry on without it if it i
 - SCENE: a sandstone university wall, tram wires
 - SKYLINE: The elms of Royal Parade and the Royal Melbourne Hospital towers
 - SIGN: none
-- HIDE LEFT: B
-- HIDE RIGHT: A
+- HIDE LEFT: C
+- HIDE RIGHT: B
 
 ### BATCH 25. Rooftops, upgrade. 3 pictures.
 
@@ -1623,6 +1649,80 @@ Reference picture: `ALLCITY_REF_C_lineside`. It helps. Carry on without it if it
 - HIDE LEFT: B
 - HIDE RIGHT: A
 
+### BATCH 29. Dumpsters and rubbish. 3 pictures.
+
+Reference picture: none.
+
+**1. prop_dumpster** (template PROP)
+
+- OBJECT: one large steel commercial dumpster bin on castor wheels, dark blue, both black plastic lids closed, shoulder height, dented and rain streaked
+
+**2. prop_dumpster_open** (template PROP)
+
+- OBJECT: one large steel commercial dumpster bin on castor wheels, dark green, one lid thrown open, flattened cardboard and black rubbish bags heaped above the rim
+
+**3. prop_rubbish_pile** (template PROP)
+
+- OBJECT: a waist high pile of black rubbish bags, flattened cardboard boxes and one broken timber pallet
+
+### BATCH 30. Police officer, one chat, in this order. 6 pictures.
+
+Reference picture: none.
+Do all six in one chat and in this order. The five poses are edits of the first picture.
+
+**1. cop_idle** (FULL MESSAGE)
+
+```text
+SHOT cop_idle. Make exactly ONE picture: a single image that fills the whole frame. Not a grid, not a contact sheet, not a board, not panels, not several options, not a before and after. No border.
+
+WHAT: one character for a 2D game. He gets cut out of the picture later. The only thing in the picture is one person: a Victoria Police officer on night patrol: a solid man in his thirties in a dark navy uniform with long trousers and black boots, a dark navy equipment vest with the word POLICE in small white letters, and a navy cap with a blue and white chequered band. He carries a black torch in his right hand, switched on.
+
+POSE: standing still, weight on both feet, looking ahead. The torch points at the ground in front of him.
+
+CAMERA: dead flat from the side at standing eye height. He faces right, turned very slightly toward the camera so his chest and face can be read. No view from above.
+
+FRAME: the whole person is inside the frame, from the top of the cap to the soles of the boots, with a clear margin on every side. He is 80 percent of the frame height. The soles of his boots sit on one level line 90 percent of the way down the frame.
+
+BACKGROUND: one flat solid colour, pure magenta #FF00FF, edge to edge. No gradient, no floor, no ground line, no shadow under him and no checkerboard pattern. The magenta does not tint him and does not reflect on him.
+
+LIGHT: night. Warm sodium orange light from the upper left, cold blue fill from the right. Rain on his shoulders and cap.
+
+LOOK: a real photograph of a real person. Not a cartoon, not an illustration, not a 3D render. Pin sharp from head to boots. No blur, no film grain, no vignette.
+
+NEVER: no second person, no scenery, no ground. Nothing in his left hand. No logos, badges with words or number plates. No readable text except the word POLICE on the vest.
+
+SIZE: square, the largest size and the highest quality you can make. Use the image tool directly. Never use code to crop, resize, upscale, sharpen or join pictures.
+
+Give the image tool this whole message, section by section. Do not shorten it, summarise it or leave a section out. Do not ask me questions and do not offer variations. If something is unclear, make your best version.
+
+After the picture, reply with only this line: SHOT cop_idle done
+```
+
+**2. cop_walk_1** (template CHARACTER POSE)
+
+- BASE: cop_idle
+- CHANGE: he is walking, caught mid stride. His right leg is forward with the heel touching down. His left leg is back on its toe. His arms swing the opposite way to his legs.
+
+**3. cop_walk_2** (template CHARACTER POSE)
+
+- BASE: cop_idle
+- CHANGE: he is walking, caught as his legs pass. His right leg is straight under him and takes his weight. His left knee is lifting through beside it. He is at his tallest.
+
+**4. cop_walk_3** (template CHARACTER POSE)
+
+- BASE: cop_idle
+- CHANGE: he is walking, caught mid stride. His left leg is forward with the heel touching down. His right leg is back on its toe. His arms swing the opposite way to his legs.
+
+**5. cop_walk_4** (template CHARACTER POSE)
+
+- BASE: cop_idle
+- CHANGE: he is walking, caught as his legs pass. His left leg is straight under him and takes his weight. His right knee is lifting through beside it. He is at his tallest.
+
+**6. cop_alert** (template CHARACTER POSE)
+
+- BASE: cop_idle
+- CHANGE: he has spotted someone. He leans forward into a run with one knee driving up. His left arm is thrust straight out, pointing ahead. The torch is raised in his right hand. His mouth is open, shouting.
+
 ---
 
 ## PART 4. CHECK EVERY PICTURE BEFORE YOU SHOW IT
@@ -1640,6 +1740,8 @@ Train edits: the camera has not moved. The carriage has not changed. The left th
 Close ups: the middle and left of the surface are blank. The hand and marker sit in the bottom right. No tags anywhere.
 
 Carriages: dead flat side elevation. One carriage with both ends in frame. Clean. A clear dark gap under it.
+
+Characters: one person and nothing else. Flat pure magenta behind him with no ground or shadow. The whole body is in frame. In a pose edit he is the same man in the same clothes at the same size, with his boots on the same line.
 
 ---
 

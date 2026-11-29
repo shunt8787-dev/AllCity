@@ -78,7 +78,7 @@ TYPES = {
         gen='A strip of closed suburban shops at night: shutters down, verandahs or awnings above, one or two street lights. One shop window may be lit.',
         surf='bare brick, plain rendered wall or closed roller shutters', ref='A',
         cover=['a recessed shop doorway set back into the wall, at least one door wide and nearly black inside',
-               'the dark mouth of a service lane between two buildings, two doors wide and the full height of the wall, nearly black inside',
+               'the mouth of a laneway between two buildings, two doors wide and the full height of the wall. It is a black opening and nothing inside it can be seen',
                'a loading dock recess with its roller shutter half up, nearly black inside']),
     'lineside': dict(
         wall='wall', ground='walking strip', middle='one long retaining wall',
@@ -106,6 +106,7 @@ TYPES = {
                'a large round drainage pipe outlet at ground level, big enough to crouch in and nearly black inside']),
 }
 PAIRS = [(0, 1), (1, 2), (2, 0), (1, 0), (2, 1), (0, 2)]
+STREET_PAIRS = [(1, 0), (2, 1), (0, 1), (1, 2)]   # index 1 is the laneway: every street has one
 
 def cap(s):
     s = s.strip()
@@ -122,7 +123,8 @@ def plain_roof(scene):
 
 def backdrop(row, n, slots=False):
     t = TYPES[row['type']]
-    a, b = PAIRS[n % len(PAIRS)]
+    pairs = STREET_PAIRS if row['type'] == 'street' else PAIRS
+    a, b = pairs[n % len(pairs)]
     sign = row.get('sign')
     if slots:
         here = ' Here: [SCENE].' + (' [SIGN LINE]' if row['type'] == 'freeway' else '')
@@ -139,7 +141,7 @@ def backdrop(row, n, slots=False):
         row['id'],
         "WHAT: a backdrop for a 2D side scrolling game. The place is %s, Melbourne, Australia. Full night, straight after heavy rain." % row['place'],
         "CAMERA: dead flat and front on, like an architect's elevation drawing. The camera is square to the %s. Every horizontal line is perfectly level. "
-        "No vanishing point. No road, lane or track running away from the camera. No three quarter angle. "
+        "No vanishing point. No road, street or track running away from the camera. No three quarter angle. "
         "If a reference picture was attached at the start of this chat, match its camera and finish only. Never copy its buildings." % t['wall'],
         "LAYOUT, top to bottom:\n"
         "1. Top third: storm cloud and the skyline.\n"
@@ -414,6 +416,56 @@ CARDS = [
           "SIZE: the same 16:9 size as the picture you started from. " + TOOL)),
 ]
 
+# ---------------------------------------------------------------- characters (trial)
+# The sprites in the game are comic drawings cut from strips of 20 poses.
+# The trial renders one enemy the new way: one pose per picture, each pose an
+# edit of the first so the person cannot change. Guards only ever use idle,
+# walk and alerted, so six pictures replace a whole faction.
+COP = ("a Victoria Police officer on night patrol: a solid man in his thirties in a dark navy uniform with long trousers and black boots, "
+       "a dark navy equipment vest with the word POLICE in small white letters, and a navy cap with a blue and white chequered band. "
+       "He carries a black torch in his right hand, switched on")
+
+def char_base(sid, who, pose):
+    return card(
+        sid,
+        "WHAT: one character for a 2D game. He gets cut out of the picture later. The only thing in the picture is one person: %s." % who,
+        "POSE: %s" % pose,
+        "CAMERA: dead flat from the side at standing eye height. He faces right, turned very slightly toward the camera so his chest and face can be read. No view from above.",
+        "FRAME: the whole person is inside the frame, from the top of the cap to the soles of the boots, with a clear margin on every side. "
+        "He is 80 percent of the frame height. The soles of his boots sit on one level line 90 percent of the way down the frame.",
+        "BACKGROUND: one flat solid colour, pure magenta #FF00FF, edge to edge. No gradient, no floor, no ground line, no shadow under him and no checkerboard pattern. "
+        "The magenta does not tint him and does not reflect on him.",
+        "LIGHT: night. Warm sodium orange light from the upper left, cold blue fill from the right. Rain on his shoulders and cap.",
+        "LOOK: a real photograph of a real person. Not a cartoon, not an illustration, not a 3D render. Pin sharp from head to boots. No blur, no film grain, no vignette.",
+        "NEVER: no second person, no scenery, no ground. Nothing in his left hand. No logos, badges with words or number plates. No readable text except the word POLICE on the vest.",
+        SIZE_SQ)
+
+def char_pose(sid, base, change):
+    META[sid] = dict(kind='pose', base=base, change=change)
+    return card(
+        sid,
+        "EDIT, do not redraw. Start from the picture you made for SHOT %s. If you made it more than once, start from the last one." % base,
+        "CHANGE ONLY THE POSE: " + change,
+        "KEEP EXACTLY AS IT IS: the same man, the same face and build, the same uniform, vest, cap and torch. The same camera. He is the same size in the frame. "
+        "The soles of his boots stay on the same level line. The same flat magenta background. The same light.",
+        "NEVER: no second person, no scenery, no ground, no shadow under him. No readable text except the word POLICE on the vest.",
+        "SIZE: the same square size as the picture you started from. " + TOOL)
+
+CHARS = [
+    ('cop_idle', 'The officer standing still, side on, facing right. Torch pointed at the ground.',
+     char_base('cop_idle', COP, "standing still, weight on both feet, looking ahead. The torch points at the ground in front of him.")),
+    ('cop_walk_1', 'Same man mid stride: right leg forward, heel down.',
+     char_pose('cop_walk_1', 'cop_idle', "he is walking, caught mid stride. His right leg is forward with the heel touching down. His left leg is back on its toe. His arms swing the opposite way to his legs.")),
+    ('cop_walk_2', 'Same man, legs passing: left leg lifting through.',
+     char_pose('cop_walk_2', 'cop_idle', "he is walking, caught as his legs pass. His right leg is straight under him and takes his weight. His left knee is lifting through beside it. He is at his tallest.")),
+    ('cop_walk_3', 'Same man mid stride the other way: left leg forward, heel down.',
+     char_pose('cop_walk_3', 'cop_idle', "he is walking, caught mid stride. His left leg is forward with the heel touching down. His right leg is back on its toe. His arms swing the opposite way to his legs.")),
+    ('cop_walk_4', 'Same man, legs passing: right leg lifting through.',
+     char_pose('cop_walk_4', 'cop_idle', "he is walking, caught as his legs pass. His left leg is straight under him and takes his weight. His right knee is lifting through beside it. He is at his tallest.")),
+    ('cop_alert', 'Same man, spotted you: leaning into a run, pointing, torch up, shouting.',
+     char_pose('cop_alert', 'cop_idle', "he has spotted someone. He leans forward into a run with one knee driving up. His left arm is thrust straight out, pointing ahead. The torch is raised in his right hand. His mouth is open, shouting.")),
+]
+
 # ---------------------------------------------------------------- brief 2 rows
 def rows_from_brief(path):
     """Pull every table row out of render brief 2, keyed by the section it sits in."""
@@ -528,6 +580,15 @@ def build():
 
     groups.append(dict(title='Night backdrops, upgrade', why='These 25 already work. Redo them last, for landmarks and hiding places only.', batches=backdrop_batches(bd['C'], 'upgrade')))
 
+    more = ['prop_dumpster', 'prop_dumpster_open', 'prop_rubbish_pile']
+    groups.append(dict(title='Added: more to hide behind', why='Dumpsters and rubbish for the laneways. New in issue 2.', batches=[
+        dict(title='Dumpsters and rubbish', ref=None, start=START_PLAIN,
+             shots=[dict(id=i, hint=cap(objs[i]).split('. ')[0].rstrip('.') + '. On flat magenta.', text=prop(i, objs[i])) for i in more])]))
+    groups.append(dict(title='Added: character trial', why='One police officer rendered as a real person, one pose per picture. If he lands well the other guards and the player follow. New in issue 2.', batches=[
+        dict(title='Police officer, one chat, in this order', ref=None, start=START_PLAIN,
+             note='Do all six in one chat and in this order. The five poses are edits of the first picture.',
+             shots=[dict(id=i, hint=h, text=t) for i, h, t in CHARS])]))
+
     n = 0
     for g in groups:
         for b in g['batches']:
@@ -591,9 +652,9 @@ def check(groups, recs):
     assert len(ids) == len(set(ids)), 'duplicate shot ids'
     missing = [w for w in want if w not in ids]
     assert not missing, 'brief rows not in the sheet: %s' % missing
-    comeng = [i for i in ids if re.match(r'\d\d', i)]
+    comeng = [i for i in ids if re.match(r'\d\d', i)]   # the Comeng shots start with their number
     assert len(comeng) == 33, len(comeng)
-    assert len(want) + 33 == len(ids), (len(want), len(ids))
+    assert len(want) + 33 + len(CHARS) == len(ids), (len(want), len(ids))
     for r in recs:
         assert '—' not in r['text'] and '–' not in r['text'], r['id']
         if r['k'] == 'shot':
@@ -668,6 +729,7 @@ def templates():
     T['STANCHION EDIT'] = danger('[SHOT]', '[CHANGE]')
     T['CARRIAGE'] = carriage('[SHOT]', '[FLEET]', '[DETAIL]')
     T['STORY STILL'] = still('[SHOT]', '[SCENE]')
+    T['CHARACTER POSE'] = char_pose('[SHOT]', '[BASE]', '[CHANGE]')
     return T
 
 def shot_slots(sid, full_text):
@@ -693,6 +755,8 @@ def shot_slots(sid, full_text):
         return 'STANCHION EDIT', [('CHANGE', m['change'])]
     if k == 'carriage':
         return 'CARRIAGE', [('FLEET', m['fleet']), ('DETAIL', cap(m['detail']).rstrip('.'))]
+    if k == 'pose':
+        return 'CHARACTER POSE', [('BASE', m['base']), ('CHANGE', m['change'])]
     if k == 'still':
         return 'STORY STILL', [('SCENE', m['scene'].strip())]
     raise ValueError(k)
@@ -725,6 +789,8 @@ def fill(T, sid, name, slots):
         return msg.replace('[CHANGE]', v['CHANGE'])
     if name == 'CARRIAGE':
         return msg.replace('[FLEET]', v['FLEET']).replace('[DETAIL]', v['DETAIL'])
+    if name == 'CHARACTER POSE':
+        return msg.replace('[BASE]', v['BASE']).replace('[CHANGE]', v['CHANGE'])
     if name == 'STORY STILL':
         return msg.replace('[SCENE]', v['SCENE'])
     raise ValueError(name)
@@ -741,7 +807,7 @@ def master(groups):
                 name, slots = shot_slots(s['id'], s['text'])
                 assert fill(T, s['id'], name, slots) == s['text'], 'master does not rebuild %s' % s['id']
     L = []; add = L.append
-    add("# ALL CITY RENDER MASTER"); add("")
+    add("# ALL CITY RENDER MASTER, ISSUE 2"); add("")
     add("## STEVE: HOW TO USE THIS"); add("")
     add("1. Open a new ChatGPT chat. Upload this file. If the table says to attach a picture, upload that too.")
     add("2. Type `BATCH 1` and wait for READY.")
@@ -749,6 +815,8 @@ def master(groups):
     add("4. Type `ZIP` when the batch is finished. Send the zip to Claude.")
     add("")
     add("One chat per batch. Upload this file again in each new chat. If a picture is wrong, type `REDO` and say what is wrong. Do batch 1 first and send it to Claude before you do any more.")
+    add("")
+    add("New in issue 2: every street backdrop now has a laneway (batches 9, 10, 23 and 24). Batch 29 is dumpsters and rubbish to hide behind. Batch 30 is the first character. Batches 1 to 8 and 11 to 22 have not changed.")
     add("")
     add("| batch | what | pictures | attach |"); add("|---|---|---|---|")
     for g in groups:
@@ -811,6 +879,7 @@ def master(groups):
     block('STANCHION EDIT', ["[CHANGE] comes from the shot."])
     block('CARRIAGE', ["[FLEET] and [DETAIL] come from the shot."])
     block('STORY STILL', ["[SCENE] comes from the shot."])
+    block('CHARACTER POSE', ["[BASE] and [CHANGE] come from the shot."])
     add("---"); add(""); add("## PART 3. THE BATCHES"); add("")
     for g in groups:
         for b in g['batches']:
@@ -847,6 +916,9 @@ def master(groups):
     add("Close ups: the middle and left of the surface are blank. The hand and marker sit in the bottom right. No tags anywhere.")
     add("")
     add("Carriages: dead flat side elevation. One carriage with both ends in frame. Clean. A clear dark gap under it.")
+    add("")
+    add("Characters: one person and nothing else. Flat pure magenta behind him with no ground or shadow. The whole body is in frame. "
+        "In a pose edit he is the same man in the same clothes at the same size, with his boots on the same line.")
     add(""); add("---"); add(""); add("## PART 5. ZIP"); add("")
     add("When Steve types `ZIP`, make one zip file of every picture you made in this chat and give him the download link."); add("")
     for line in ZIP.split('\n'):
@@ -869,6 +941,6 @@ if __name__ == '__main__':
         f.write(markdown(groups, recs, link))
     with open(os.path.join(out, 'ALLCITY_RENDER_MASTER.md'), 'w', encoding='utf-8') as f:
         f.write(master(groups))
-    print('shots %d (brief %d + comeng 33)  batches %d  records %d' % (n, nbrief, nb, len(recs)))
+    print('shots %d (brief %d + comeng 33 + characters %d)  batches %d  records %d' % (n, nbrief, len(CHARS), nb, len(recs)))
     for g in groups:
         print(' ', g['title'], [(b['n'], len(b['shots']), b['ref']) for b in g['batches']])
