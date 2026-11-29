@@ -1,0 +1,348 @@
+<title>ALL CITY Render Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one narrow column for a phone held upright. Batches are fold out
+   rows in run order; each row is one message with a Copy button. One look
+   only: the wet asphalt, steel, grab pole yellow and seat blue of a Comeng. */
+:root {
+  color-scheme: dark;
+  --asphalt: #0c111b;
+  --panel: #141b29;
+  --panel-up: #1b2436;
+  --rule: #27334c;
+  --steel: #e1e6f0;
+  --dim: #96a3bb;
+  --pole: #f6b80c;
+  --pole-ink: #1a1300;
+  --seat: #6c96ee;
+  --sodium: #ff9248;
+  --go: #45d18c;
+  --display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --ui: "Chakra Petch", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--asphalt);
+  color: var(--steel);
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-block: 20px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.col { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; margin: 0; text-wrap: balance; }
+h1 { font-size: 3rem; line-height: 1; }
+h2 { font-size: 1.45rem; line-height: 1.15; }
+p { margin: 0; }
+.eyebrow { color: var(--pole); font-weight: 600; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+.lede { color: var(--dim); font-size: 1.05rem; max-width: 34em; }
+header { display: flex; flex-direction: column; gap: 10px; }
+
+.meter { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.meter .count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.meter .count b { color: var(--pole); font-weight: 700; }
+.track { height: 8px; background: var(--panel-up); border-radius: 4px; overflow: hidden; }
+.track i { display: block; height: 100%; width: 0; background: var(--pole); }
+
+.box { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.box ol, .box ul { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.box.warn { border-color: #5a3a22; }
+.box.warn h2 { color: var(--sodium); }
+.test { color: var(--pole); font-weight: 600; }
+.small { color: var(--dim); font-size: .9rem; }
+
+.group { display: flex; flex-direction: column; gap: 10px; }
+.group > .why { color: var(--dim); font-size: .95rem; }
+.grouphead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.grouphead .n { color: var(--dim); font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+details.batch { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; }
+details.batch[open] { border-color: #3a4a6b; }
+details.batch > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; }
+details.batch > summary::-webkit-details-marker { display: none; }
+.plat { font-family: var(--display); background: var(--pole); color: var(--pole-ink); min-width: 2.3rem; height: 2.3rem; padding: 0 .35rem; border-radius: 6px; display: grid; place-items: center; font-size: 1.25rem; }
+.bt { font-weight: 600; min-width: 0; }
+.tally { color: var(--dim); font-variant-numeric: tabular-nums; font-size: .9rem; white-space: nowrap; }
+details.batch.full .plat { background: var(--go); }
+details.batch.full .tally { color: var(--go); }
+.inner { border-top: 1px solid var(--rule); padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+
+.ref { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center; background: var(--panel-up); border-radius: 8px; padding: 8px; }
+.ref img { width: 112px; height: 63px; object-fit: cover; border-radius: 4px; display: block; background: #000; }
+.ref b { color: var(--seat); }
+.note { color: var(--sodium); font-weight: 500; font-size: .95rem; }
+
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 4px; align-items: start; padding: 12px 0; border-top: 1px solid var(--rule); }
+.step:first-child { border-top: 0; padding-top: 2px; }
+.step.here { box-shadow: -14px 0 0 0 var(--panel), -17px 0 0 0 var(--pole); }
+.tick { grid-row: 1 / span 2; display: grid; place-items: center; width: 34px; height: 34px; }
+.tick input { width: 24px; height: 24px; accent-color: var(--go); margin: 0; cursor: pointer; }
+.tag { grid-row: 1 / span 2; width: 34px; height: 34px; display: grid; place-items: center; color: var(--seat); font-weight: 700; font-size: .68rem; letter-spacing: .06em; }
+.what { min-width: 0; }
+.sid { font-family: var(--mono); font-weight: 700; font-size: .95rem; overflow-wrap: break-word; }
+.step.start .sid, .step.zip .sid { color: var(--seat); }
+.hint { color: var(--dim); font-size: .92rem; overflow-wrap: anywhere; }
+.step.done .sid { color: var(--go); }
+.step.done .hint { opacity: .6; }
+button { font-family: var(--ui); font-size: 1rem; cursor: pointer; }
+.copy { background: var(--pole); color: var(--pole-ink); border: 0; border-radius: 8px; font-weight: 700; min-width: 5.4rem; min-height: 44px; padding: 0 14px; }
+.copy.ok { background: var(--go); }
+.copy:active { transform: translateY(1px); }
+.peek { grid-column: 2 / span 2; justify-self: start; background: none; border: 0; padding: 4px 0; color: var(--seat); font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; }
+.msg { grid-column: 1 / -1; margin: 4px 0 0; background: #080c14; border: 1px solid var(--rule); border-radius: 8px; padding: 12px; font-family: var(--mono); font-size: .78rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow-y: auto; -webkit-user-select: text; user-select: text; }
+.blocked { grid-column: 1 / -1; color: var(--sodium); font-size: .9rem; }
+:focus-visible { outline: 2px solid var(--seat); outline-offset: 2px; }
+
+.fixgroup { display: flex; flex-direction: column; }
+.fixgroup h3 { margin: 14px 0 0; font-family: var(--ui); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sodium); font-weight: 600; }
+.fix { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule); }
+.fixgroup h3 + .fix { border-top: 0; }
+.fix .when { font-weight: 600; }
+.fix .say { color: var(--dim); font-size: .88rem; overflow-wrap: anywhere; }
+.fix .blocked { grid-column: 1 / -1; }
+#state { color: var(--dim); }
+@media (min-width: 560px) { h1 { font-size: 3.6rem; } }
+@media (prefers-reduced-motion: no-preference) { .track i { transition: width .25s ease; } }
+</style>
+
+<div class="col">
+  <header>
+    <p class="eyebrow">ALL CITY · renders for build sadeno-36</p>
+    <h1>Render sheet</h1>
+    <p class="lede">Every picture the game is waiting on. One ChatGPT message each. Copy, paste, send.</p>
+    <div class="meter" aria-live="polite">
+      <div class="count"><b id="got">0</b> of <span id="all">138</span> pictures ticked</div>
+      <div class="track"><i id="bar"></i></div>
+    </div>
+  </header>
+
+  <section class="box">
+    <h2>How to run a batch</h2>
+    <ol>
+      <li>Open a new ChatGPT chat. One chat per batch.</li>
+      <li>Tap Copy on START and paste it. If the batch shows a reference picture, attach it to that message. Send and wait for READY.</li>
+      <li>Copy each shot, paste and send. One at a time, top to bottom.</li>
+      <li>Copy ZIP, paste and send. Send me the zip it gives you.</li>
+    </ol>
+    <p class="test">Run batch 1 first and send it to me before you do any more. It is the test.</p>
+    <p class="small">The five reference pictures are in our chat. Save them to your phone once. Do not rename or sort what comes back. I sort it. Ticks are saved on this phone only.</p>
+  </section>
+
+  <section class="box warn">
+    <h2>Bin it on sight</h2>
+    <ul>
+      <li>More than one picture in the frame.</li>
+      <li>Writing, a caption or a watermark.</li>
+      <li>Daylight or dusk.</li>
+      <li>A backdrop where the street runs away from you.</li>
+      <li>A backdrop with people or cars in it.</li>
+      <li>A prop with ground, shadow or scenery behind it.</li>
+      <li>A train edit where the camera moved.</li>
+    </ul>
+    <p class="small">Tap a fix line at the bottom of this page, paste it and send.</p>
+  </section>
+
+  <main id="sheet"><p id="state">Loading the shot list.</p></main>
+
+  <section class="box" id="fixbox" hidden>
+    <h2>When one comes back wrong</h2>
+    <p class="small">Send one of these as your next message in the same chat.</p>
+    <div id="fixes"></div>
+  </section>
+
+  <section class="box">
+    <h2>What happens when you send them</h2>
+    <ul>
+      <li>I measure every file: size, sharpness, grid lines and a flat camera.</li>
+      <li>I tell you which shots to redo and which fix line to send.</li>
+      <li>The good ones go into the game and I tick them off here.</li>
+    </ul>
+    <p class="small">The landmark in each backdrop is my pick. If one is wrong for the suburb, tell me and I will change the card. The 38 graff pieces are not on this sheet because each one needs your photo.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var KEY = 'allcity-render-sheet-v1';
+  var REFS = {
+    A: { name: 'REF A street', file: 'refs/A.jpg' },
+    B: { name: 'REF B rooftop', file: 'refs/B.jpg' },
+    C: { name: 'REF C lineside', file: 'refs/C.jpg' },
+    D: { name: 'REF D carriage', file: 'refs/D.jpg' },
+    E: { name: 'REF E empty carriage', file: 'refs/E.jpg' }
+  };
+  /* Shots Claude has already received and accepted. Baked in on republish. */
+  var LANDED = [];
+
+  var store = { done: [], last: null };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var p = JSON.parse(raw); if (p && Array.isArray(p.done)) store = { done: p.done, last: p.last || null }; }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function isDone(id) { return LANDED.indexOf(id) >= 0 || store.done.indexOf(id) >= 0; }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var recs = [], total = 0;
+
+  function copyText(rec, btn, row) {
+    var pre = row.querySelector('.msg');
+    function ok() {
+      btn.textContent = 'Copied'; btn.classList.add('ok');
+      setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1600);
+      var old = row.querySelector('.blocked'); if (old) old.remove();
+      if (rec.k !== 'fix') {
+        var was = document.querySelector('.step.here'); if (was) was.classList.remove('here');
+        row.classList.add('here'); store.last = rec.key; save();
+      }
+    }
+    function blocked() {
+      if (pre) { pre.hidden = false; pre.textContent = rec.text; }
+      var target = pre || row.querySelector('.say');
+      try {
+        var r = document.createRange(); r.selectNodeContents(target);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      } catch (e) {}
+      if (!row.querySelector('.blocked')) row.appendChild(el('div', 'blocked', 'Copy was blocked here. The message is selected: press and hold it, then tap Copy.'));
+      var peek = row.querySelector('.peek'); if (peek) { peek.textContent = 'Hide message'; peek.setAttribute('aria-expanded', 'true'); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(rec.text).then(ok, blocked);
+      else blocked();
+    } catch (e) { blocked(); }
+  }
+
+  function tally() {
+    var got = 0;
+    document.querySelectorAll('details.batch').forEach(function (d) {
+      var boxes = d.querySelectorAll('.tick input'), n = 0;
+      boxes.forEach(function (b) { if (b.checked) n++; });
+      got += n;
+      d.querySelector('.tally').textContent = n + ' / ' + boxes.length;
+      d.classList.toggle('full', n === boxes.length);
+    });
+    document.getElementById('got').textContent = got;
+    document.getElementById('bar').style.width = (total ? (100 * got / total) : 0) + '%';
+  }
+
+  function stepRow(rec) {
+    var row = el('div', 'step ' + rec.k);
+    if (rec.k === 'shot') {
+      var lab = el('label', 'tick');
+      var cb = el('input'); cb.type = 'checkbox'; cb.id = 'done-' + rec.id;
+      cb.setAttribute('aria-label', 'Got ' + rec.id);
+      cb.checked = isDone(rec.id);
+      if (LANDED.indexOf(rec.id) >= 0) cb.disabled = true;
+      if (cb.checked) row.classList.add('done');
+      cb.addEventListener('change', function () {
+        var i = store.done.indexOf(rec.id);
+        if (cb.checked && i < 0) store.done.push(rec.id);
+        if (!cb.checked && i >= 0) store.done.splice(i, 1);
+        row.classList.toggle('done', cb.checked); save(); tally();
+      });
+      lab.appendChild(cb); row.appendChild(lab);
+    } else {
+      row.appendChild(el('div', 'tag', rec.k === 'start' ? '1ST' : 'LAST'));
+    }
+    var what = el('div', 'what');
+    var sid = el('div', 'sid');
+    rec.id.split('_').forEach(function (part, i, all) {
+      sid.appendChild(document.createTextNode(part + (i < all.length - 1 ? '_' : '')));
+      if (i < all.length - 1) sid.appendChild(document.createElement('wbr'));
+    });
+    what.appendChild(sid);
+    what.appendChild(el('div', 'hint', rec.hint));
+    row.appendChild(what);
+    var btn = el('button', 'copy', 'Copy'); btn.type = 'button';
+    btn.setAttribute('aria-label', 'Copy the message for ' + rec.id);
+    btn.addEventListener('click', function () { copyText(rec, btn, row); });
+    row.appendChild(btn);
+    var peek = el('button', 'peek', 'Show message'); peek.type = 'button'; peek.setAttribute('aria-expanded', 'false');
+    var pre = el('pre', 'msg'); pre.hidden = true;
+    peek.addEventListener('click', function () {
+      var open = pre.hidden;
+      if (open) pre.textContent = rec.text;
+      pre.hidden = !open; peek.textContent = open ? 'Hide message' : 'Show message';
+      peek.setAttribute('aria-expanded', String(open));
+    });
+    row.appendChild(peek); row.appendChild(pre);
+    if (store.last === rec.key) row.classList.add('here');
+    return row;
+  }
+
+  function render() {
+    var sheet = document.getElementById('sheet');
+    sheet.textContent = '';
+    sheet.className = 'col';
+    var group = null, batch = null, steps = null, gNo = 0, bNo = 0, opened = false;
+    recs.forEach(function (rec) {
+      if (rec.k === 'fix') return;
+      if (rec.g !== gNo) {
+        gNo = rec.g;
+        group = el('section', 'group');
+        var head = el('div', 'grouphead'); head.appendChild(el('h2', '', rec.gt));
+        group.appendChild(head); group.appendChild(el('p', 'why', rec.gw));
+        sheet.appendChild(group);
+      }
+      if (rec.b !== bNo) {
+        bNo = rec.b;
+        batch = el('details', 'batch'); batch.id = 'batch-' + rec.b;
+        var sum = el('summary');
+        sum.appendChild(el('span', 'plat', String(rec.b)));
+        sum.appendChild(el('span', 'bt', rec.bt));
+        sum.appendChild(el('span', 'tally', ''));
+        batch.appendChild(sum);
+        var inner = el('div', 'inner');
+        if (rec.ref && REFS[rec.ref]) {
+          var ref = el('div', 'ref');
+          var img = el('img'); img.src = REFS[rec.ref].file; img.alt = REFS[rec.ref].name; img.loading = 'lazy'; img.width = 112; img.height = 63;
+          var say = el('div'); var b = el('b', '', REFS[rec.ref].name); say.appendChild(b);
+          say.appendChild(document.createTextNode('. Attach it to the START message.'));
+          ref.appendChild(img); ref.appendChild(say); inner.appendChild(ref);
+        }
+        if (rec.note) inner.appendChild(el('p', 'note', rec.note));
+        steps = el('div', 'steps'); inner.appendChild(steps);
+        batch.appendChild(inner); group.appendChild(batch);
+      }
+      rec.key = rec.b + ':' + rec.id;
+      steps.appendChild(stepRow(rec));
+    });
+    total = document.querySelectorAll('.tick input').length;
+    document.getElementById('all').textContent = total;
+    tally();
+    document.querySelectorAll('details.batch').forEach(function (d) {
+      if (!opened && !d.classList.contains('full')) { d.open = true; opened = true; }
+    });
+
+    var fx = document.getElementById('fixes'), cur = '', box = null;
+    recs.forEach(function (rec) {
+      if (rec.k !== 'fix') return;
+      if (rec.gt !== cur) { cur = rec.gt; box = el('div', 'fixgroup'); box.appendChild(el('h3', '', cur)); fx.appendChild(box); }
+      var row = el('div', 'fix');
+      var w = el('div'); w.appendChild(el('div', 'when', rec.id)); w.appendChild(el('div', 'say', rec.text));
+      var btn = el('button', 'copy', 'Copy'); btn.type = 'button'; btn.setAttribute('aria-label', 'Copy the fix line: ' + rec.id);
+      btn.addEventListener('click', function () { copyText(rec, btn, row); });
+      row.appendChild(w); row.appendChild(btn); box.appendChild(row);
+    });
+    document.getElementById('fixbox').hidden = false;
+  }
+
+  fetch('sheet.json').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (data) { recs = data; render(); }).catch(function () {
+    document.getElementById('state').textContent = 'The shot list did not load. Close this page and open it again. If it still fails, tell Claude.';
+  });
+})();
+</script>

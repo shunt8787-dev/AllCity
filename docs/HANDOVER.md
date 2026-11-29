@@ -45,6 +45,15 @@ Supersedes the sadeno-5 handover for everything listed here. Non negotiables fro
     - **Pay.** 7 respect a point. Exposed surfaces pay 2. Killing the car (all ten) pays 6 more and moves you to the next carriage.
     - If the sheets fail to load the ride is skipped and the level starts.
 
+## Render sheet (29 Nov, this is what Steve runs now)
+`docs/RENDER_SHEET.md` and the page at https://claude.ai/artifact/7vJWimVTDZTGivHER9MaKJ. 138 shots in 28 batches, one complete ChatGPT message per shot with a Copy button. It replaces the lists in render brief 2 and the requests in the Comeng shot map. Built by `tools/render_sheet.py` from the rows in `RENDER_BRIEF_2.md`, so change a row there and rebuild.
+- It exists because ChatGPT kept ignoring rules in a long file. `ALLCITY_COMENG_FULL_RES_REAL_RENDERS_BATCH_A` (29 Nov, 13 files) was one contact sheet, two frames with tags already on the walls and ten more aisle views from ten new camera spots, all named `fullres_NN`. None was a missing frame and nothing from it went into the game.
+- The ten heat frames are now edits of `21_heat_00_empty` (REF E), so the camera cannot move. When they land, line each one up with REF E and paste only the people onto it.
+- Props come back on flat magenta and get cut out here.
+- Files are sorted here by what is in them. Steve does not rename anything.
+- Not tested against ChatGPT from the sandbox. Batch 1 (three rooftops) is the test. Tune the cards from what comes back.
+- When a batch lands and passes, add its shot names to `LANDED` in `tools/render_sheet_page.html` and publish the page again to the same link.
+
 ## Render brief 2 (29 Nov)
 `ALLCITY_RENDER_BRIEF_2.md` (also in the project) is the current brief for ChatGPT: photoreal night, a real landmark on every skyline, two hiding places built into every backdrop. 69 backdrops in three lists (12 stand ins, 32 painted daytime, 25 night upgrades), 22 cover props, the divvy van, the train interior, 6 carriages, 7 story stills. When backdrops with cover come back, measure the recesses into `nooks`. When props come back, swap them into `coverD` and `vanD`.
 23. **Line list in unlock order (sadeno-35).** Lines open in `LINE_SEQ` order (a difficulty curve: soft bosses first), each at 35 percent of the one before. The network list used to be grouped by region, which shuffled that order, and every lock message named the wrong line because it read the neighbour in the `LINES` data array. The list is now one run in unlock order with a step number, the region as a tag, a NEXT badge and real progress on the next line (`buildNetwork`). Open question for Steve: keep the difficulty order or make it geographic.
@@ -75,10 +84,10 @@ Supersedes the sadeno-5 handover for everything listed here. Non negotiables fro
 - Word art is trimmed to its ink and stretched to fill the spot (`paintGraff`), so a tall narrow alphabet still fills the box.
 
 ## Waiting on Steve
-- Render brief 2, in this order: the 12 stand ins, the props and divvy van, the train interior, the 32 daytime backdrops, 6 carriages, 7 story stills, then the 25 night upgrades.
+- The render sheet, batch 1 first as the test, then in page order: 12 stand ins, 23 props and the divvy van, 10 heat frames, 32 daytime backdrops, 23 more train shots, 6 carriages, 7 story stills, then the 25 night upgrades.
 - He is to check the landmark named in each backdrop row before running it. They are Claude's picks.
 - 38 graff files (26 re-render, 12 re-cut): `ALLCITY_RENDER_PACK.zip`. Pool goes 54 to 92.
-- Comeng re-renders from `ALLCITY_COMENG_SHOT_MAP.md`: heat frames 21 to 30 first.
+- The Comeng re-renders are on the render sheet (batches 8 and 15 to 19).
 
 ## Next on the build side
 - Swap the drawn cover props and van for renders as they land. The train interior and passengers in render brief 2 (part 5) are no longer needed: the Comeng shots replaced them.

@@ -124,7 +124,7 @@ When Steve sends a file name from the lists below, make this image:
 | `cb5` | South Gippsland Hwy, Dandenong South | freeway | concrete abutment wall under a steel rail bridge that crosses the highway | high voltage pylons across flat country and the lights of factories | "South Gippsland Hwy" |
 | `fk5` | Frankston Fwy at Seaford Rd | freeway | concrete overpass abutment with tea tree scrub at each end | low coastal suburb roofs and a strip of the bay | "Seaford Rd" |
 | `hb5` | Greensborough Hwy at Grimshaw St | freeway | a road cutting with a concrete retaining wall under an overpass, gum trees along the top | the lights of hilly northern suburbs | "Grimshaw St" |
-| `sb5` | Calder Fwy at Calder Park Dr | freeway | concrete overpass abutment on the flat western plains, dry grass | the light towers and grandstand of Calder Park Raceway, and pylons | "Calder Park Dr" |
+| `sb5` | Calder Fwy at Calder Park Dr | freeway | concrete overpass abutment on the flat western plains, dry grass | the light towers and grandstand of Calder Park Raceway with pylons beyond | "Calder Park Dr" |
 | `up5` | M80 Ring Rd at Sydney Rd | freeway | patterned precast concrete sound wall beside an overpass | factory sheds, a water tower and pylons | "Sydney Rd" |
 | `wm4` | West Gate Fwy at Millers Rd, Altona North | freeway | concrete overpass abutment in the industrial west | the West Gate Bridge lit up, the Altona refinery tanks and the very tall Newport power station chimney | "Millers Rd" |
 | `cl8` | CityLink at the Bolte Bridge, Docklands | freeway | a huge concrete bridge pier and abutment under the elevated roadway | the two tall towers of the Bolte Bridge lit up, the city skyline and port container cranes | none |

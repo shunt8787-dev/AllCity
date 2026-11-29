@@ -31,6 +31,12 @@ Still missing from Request A:
 - **24.** The man on his own, looking up. Shot 27 stands in, which makes the woman appear when he looks.
 - **A locked camera.** Every one of the 12 was shot from a slightly different spot, so the view shifts when someone boards or looks up. The game softens it with a quick fade.
 
+## Update, 29 Nov (later): batch A and the render sheet
+
+`ALLCITY_COMENG_FULL_RES_REAL_RENDERS_BATCH_A` brought 13 files named `fullres_01` to `fullres_13`. One is a contact sheet. Two have tags on the walls. Ten are more aisle views, each from a new camera spot and none with anyone looking at the camera. Nothing from it went into the game.
+
+Requests A to D below are now on the render sheet (`RENDER_SHEET.md`, batches 8 and 15 to 19) as one message per shot. Request A changed: all ten heat frames are redone as edits of `21_heat_00_empty`, so the camera is locked by the method and not by asking.
+
 ## How the game uses them
 
 35 of the 50 shots are in. Shot numbers and file names are kept, so a re-render drops in under the same name with no change to the game logic.
